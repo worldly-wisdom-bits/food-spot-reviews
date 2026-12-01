@@ -1,0 +1,1217 @@
+{
+ "Bongo Burger": {
+  "cuisine": "Burger",
+  "lat": 37.8652686,
+  "lng": -122.2581872
+ },
+ "My Coffee Roastery": {
+  "cuisine": "Coffee",
+  "lat": 37.8706902,
+  "lng": -122.2731666
+ },
+ "Pizza Ponte": {
+  "cuisine": "Pizza",
+  "lat": 37.8360798,
+  "lng": -122.2628085
+ },
+ "Sakura Bistro": {
+  "cuisine": "Japanese",
+  "lat": 37.8044557,
+  "lng": -122.271356
+ },
+ "Sliver Pizzeria": {
+  "cuisine": "Pizza",
+  "lat": 37.8697574,
+  "lng": -122.2684651
+ },
+ "Super Duper Burgers": {
+  "cuisine": "Burger",
+  "lat": 37.8676865,
+  "lng": -122.2588201
+ },
+ "Rudy's Can't Fail Cafe": {
+  "cuisine": "Cafe",
+  "lat": 37.8309714,
+  "lng": -122.285946
+ },
+ "Headlands Brewing Company": {
+  "cuisine": "Brewery",
+  "lat": 37.8813396,
+  "lng": -122.29032
+ },
+ "The Butcher's Son Vegan Delicatessen & Bakery": {
+  "cuisine": "Vegan",
+  "lat": 37.8715378,
+  "lng": -122.2714394
+ },
+ "Cheese Board Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.87986,
+  "lng": -122.269469
+ },
+ "Emilia's Pizzeria": {
+  "cuisine": "Pizza",
+  "lat": 37.8555249,
+  "lng": -122.2664023
+ },
+ "Jot Mahal Palace of Indian Cuisine": {
+  "cuisine": "Indian",
+  "lat": 37.8787476,
+  "lng": -122.2688285
+ },
+ "Rose Pizzeria": {
+  "cuisine": "Pizza",
+  "lat": 37.8715378,
+  "lng": -122.2714394
+ },
+ "Top Dog": {
+  "cuisine": "Hot Dogs",
+  "lat": 37.8677739,
+  "lng": -122.2574259
+ },
+ "Cafe 3 (UC Berkeley)": {
+  "cuisine": "Dining Hall",
+  "lat": 37.8671503,
+  "lng": -122.2603687
+ },
+ "DH Noodle": {
+  "cuisine": "Chinese",
+  "lat": 37.8656012,
+  "lng": -122.2584209
+ },
+ "Ippuku": {
+  "cuisine": "Izakaya",
+  "lat": 37.8701496,
+  "lng": -122.267053
+ },
+ "900 Grayson": {
+  "cuisine": "American",
+  "lat": 37.8551744,
+  "lng": -122.2922962
+ },
+ "Bangkok by the Bay": {
+  "cuisine": "Thai",
+  "lat": 37.8528192,
+  "lng": -122.293528
+ },
+ "Third Culture Bakery": {
+  "cuisine": "Bakery",
+  "lat": 37.8571211,
+  "lng": -122.291775
+ },
+ "Cellarmaker Brewing Co.": {
+  "cuisine": "Brewery",
+  "lat": 37.8576209,
+  "lng": -122.291444
+ },
+ "Fieldwork Brewing Company": {
+  "cuisine": "Brewery",
+  "lat": 37.8812874,
+  "lng": -122.3022568
+ },
+ "Ghost Town Brewing": {
+  "cuisine": "Brewery",
+  "lat": 37.8141775,
+  "lng": -122.2841594
+ },
+ "Original Pattern Brewing Company": {
+  "cuisine": "Brewery",
+  "lat": 37.7961173,
+  "lng": -122.2714456
+ },
+ "Kiraku": {
+  "cuisine": "Izakaya",
+  "lat": 37.8695157,
+  "lng": -122.2594001
+ },
+ "Pig in a Pickle BBQ": {
+  "cuisine": "BBQ",
+  "lat": 37.8411965,
+  "lng": -122.293651
+ },
+ "Tsuruya Ramen": {
+  "cuisine": "Ramen",
+  "lat": 37.8732948,
+  "lng": -122.2689168
+ },
+ "Gioia Pizzeria": {
+  "cuisine": "Pizza",
+  "lat": 37.8817127,
+  "lng": -122.2815411
+ },
+ "Aburaya": {
+  "cuisine": "Japanese",
+  "lat": 37.8059432,
+  "lng": -122.2676383
+ },
+ "Acme Bread Company": {
+  "cuisine": "Bakery",
+  "lat": 37.875079,
+  "lng": -122.293938
+ },
+ "Artís Coffee": {
+  "cuisine": "Coffee",
+  "lat": 37.860167,
+  "lng": -122.2975017
+ },
+ "Belmo Cafe": {
+  "cuisine": "Cafe",
+  "lat": 37.8689677,
+  "lng": -122.2904185
+ },
+ "Cafe Brusco": {
+  "cuisine": "Cafe",
+  "lat": 37.8717167,
+  "lng": -122.2705827
+ },
+ "Funky Elephant": {
+  "cuisine": "Thai",
+  "lat": 37.8795285,
+  "lng": -122.2977033
+ },
+ "Lao Garden": {
+  "cuisine": "Laotian",
+  "lat": 37.8603349,
+  "lng": -122.2895789
+ },
+ "Lexie's Frozen Custard": {
+  "cuisine": "Dessert",
+  "lat": 37.870854,
+  "lng": -122.2699652
+ },
+ "Original Pollo": {
+  "cuisine": "American",
+  "lat": 37.872355,
+  "lng": -122.2682095
+ },
+ "Tacos Oscar": {
+  "cuisine": "Mexican",
+  "lat": 37.8286434,
+  "lng": -122.2602545
+ },
+ "The Smokehouse": {
+  "cuisine": "American",
+  "lat": 37.8531423,
+  "lng": -122.259848
+ },
+ "Great China": {
+  "cuisine": "Chinese",
+  "lat": 37.8677259,
+  "lng": -122.2661962
+ },
+ "Steve's Korean Bar-B-Que": {
+  "cuisine": "Korean",
+  "lat": 37.8682146,
+  "lng": -122.2580343
+ },
+ "Artichoke Basille's Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.8682146,
+  "lng": -122.2580343
+ },
+ "Cancun Sabor Mexicano": {
+  "cuisine": "Mexican",
+  "lat": 37.86938,
+  "lng": -122.2668067
+ },
+ "Lama Beans": {
+  "cuisine": "Bakery",
+  "lat": 37.8794771,
+  "lng": -122.301587
+ },
+ "Beta Lounge Bar & Kitchen": {
+  "cuisine": "European",
+  "lat": 37.8670534,
+  "lng": -122.2662207
+ },
+ "Café Tibet: A Vegan Restaurant": {
+  "cuisine": "Tibetan",
+  "lat": 37.8686316,
+  "lng": -122.2938692
+ },
+ "Chez Panisse": {
+  "cuisine": "Californian",
+  "lat": 37.8795958,
+  "lng": -122.26897
+ },
+ "Julia's Restaurant": {
+  "cuisine": "Californian",
+  "lat": 37.8676454,
+  "lng": -122.2628517
+ },
+ "Jupiter": {
+  "cuisine": "Pizza",
+  "lat": 37.8698356,
+  "lng": -122.2675995
+ },
+ "La Note": {
+  "cuisine": "French",
+  "lat": 37.8662054,
+  "lng": -122.2678171
+ },
+ "Morgan's Bar": {
+  "cuisine": "Bar",
+  "lat": 37.8676454,
+  "lng": -122.2628517
+ },
+ "Timeless Coffee": {
+  "cuisine": "Coffee",
+  "lat": 37.8282342,
+  "lng": -122.2498048
+ },
+ "Masa Ramen Bar": {
+  "cuisine": "Ramen",
+  "lat": 37.8715046,
+  "lng": -122.2724788
+ },
+ "Bagel Street Cafe": {
+  "cuisine": "Bagels",
+  "lat": 37.8673145,
+  "lng": -122.2587524
+ },
+ "Vik's Chaat": {
+  "cuisine": "Indian",
+  "lat": 37.861349,
+  "lng": -122.2985661
+ },
+ "Zachary's Chicago Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.8915568,
+  "lng": -122.2785848
+ },
+ "Tacos Sinaloa": {
+  "cuisine": "Mexican",
+  "lat": 37.8671647,
+  "lng": -122.2589836
+ },
+ "Southside Station": {
+  "cuisine": "Asian Fusion",
+  "lat": 37.863752,
+  "lng": -122.2676601
+ },
+ "Taqueria Cancun": {
+  "cuisine": "Mexican",
+  "lat": 37.7604625,
+  "lng": -122.419399
+ },
+ "Cafe M": {
+  "cuisine": "American",
+  "lat": 37.870454,
+  "lng": -122.300091
+ },
+ "Fat Apple's Restaurant & Bakery": {
+  "cuisine": "American",
+  "lat": 37.8815533,
+  "lng": -122.2743367
+ },
+ "Oceanview Diner": {
+  "cuisine": "American",
+  "lat": 37.8787884,
+  "lng": -122.3034904
+ },
+ "Rockridge Cafe": {
+  "cuisine": "American",
+  "lat": 37.8422277,
+  "lng": -122.2514021
+ },
+ "Sam's Log Cabin": {
+  "cuisine": "American",
+  "lat": 37.8886117,
+  "lng": -122.2981949
+ },
+ "Saul's Restaurant & Delicatessen": {
+  "cuisine": "Deli",
+  "lat": 37.8807211,
+  "lng": -122.2689232
+ },
+ "Creekwood Restaurant": {
+  "cuisine": "Californian",
+  "lat": 37.8509388,
+  "lng": -122.2782411
+ },
+ "Dream Fluff Donuts": {
+  "cuisine": "Bakery",
+  "lat": 37.8568209,
+  "lng": -122.2539282
+ },
+ "Eggy's Neighborhood Kitchen": {
+  "cuisine": "American",
+  "lat": 37.8647961,
+  "lng": -122.2671401
+ },
+ "Kirala": {
+  "cuisine": "Japanese",
+  "lat": 37.8593311,
+  "lng": -122.2666704
+ },
+ "Las Cabañas Mexican Grill": {
+  "cuisine": "Mexican",
+  "lat": 37.8728773,
+  "lng": -122.2733345
+ },
+ "Little Gem Belgian Waffles": {
+  "cuisine": "Bakery",
+  "lat": 37.8656685,
+  "lng": -122.2587045
+ },
+ "Brenda's Oakland": {
+  "cuisine": "Southern",
+  "lat": 37.8283222,
+  "lng": -122.2566488
+ },
+ "Butterfish Sushi": {
+  "cuisine": "Japanese",
+  "lat": 37.8684704,
+  "lng": -122.2963222
+ },
+ "Cafe Jolie": {
+  "cuisine": "American",
+  "lat": 37.7734759,
+  "lng": -122.2765319
+ },
+ "Cali Alley": {
+  "cuisine": "Californian",
+  "lat": 37.8556239,
+  "lng": -122.28946
+ },
+ "Cha-Ya": {
+  "cuisine": "Japanese",
+  "lat": 37.8768286,
+  "lng": -122.2692223
+ },
+ "Cholita Linda": {
+  "cuisine": "Latin American",
+  "lat": 37.8720196,
+  "lng": -122.2679645
+ },
+ "Donut Farm": {
+  "cuisine": "Bakery",
+  "lat": 37.8491311,
+  "lng": -122.2717241
+ },
+ "Gangnam Jajang": {
+  "cuisine": "Korean",
+  "lat": 37.8321048,
+  "lng": -122.263174
+ },
+ "Gypsy's Trattoria Italiana": {
+  "cuisine": "Italian",
+  "lat": 37.8682154,
+  "lng": -122.2579847
+ },
+ "Heads and Tails BBQ": {
+  "cuisine": "BBQ",
+  "lat": 37.8674398,
+  "lng": -122.2912592
+ },
+ "IKEA Swedish Restaurant": {
+  "cuisine": "Swedish",
+  "lat": 37.8317236,
+  "lng": -122.2919223
+ },
+ "Imm Thai Street Food": {
+  "cuisine": "Thai",
+  "lat": 37.8716484,
+  "lng": -122.2690573
+ },
+ "Joodooboo": {
+  "cuisine": "Korean",
+  "lat": 37.8325247,
+  "lng": -122.2737166
+ },
+ "Kinda Izakaya": {
+  "cuisine": "Izakaya",
+  "lat": 37.8710686,
+  "lng": -122.2772717
+ },
+ "Kitava": {
+  "cuisine": "American",
+  "lat": 37.8905483,
+  "lng": -122.296556
+ },
+ "Marufuku Ramen": {
+  "cuisine": "Ramen",
+  "lat": 37.8350931,
+  "lng": -122.2626646
+ },
+ "Moo bong ri": {
+  "cuisine": "Korean",
+  "lat": 37.8321048,
+  "lng": -122.263174
+ },
+ "Nippon Curry": {
+  "cuisine": "Japanese",
+  "lat": 37.8686289,
+  "lng": -122.2588406
+ },
+ "Oh G Burger": {
+  "cuisine": "Burger",
+  "lat": 37.8915887,
+  "lng": -122.2792611
+ },
+ "Patisserie Rotha": {
+  "cuisine": "Bakery",
+  "lat": 37.8848398,
+  "lng": -122.2969882
+ },
+ "Pizzeria Da Laura": {
+  "cuisine": "Pizza",
+  "lat": 37.8724445,
+  "lng": -122.2682215
+ },
+ "Pyeongchang Tofu House": {
+  "cuisine": "Korean",
+  "lat": 37.8701705,
+  "lng": -122.2888725
+ },
+ "Sconehenge Bakery & Cafe": {
+  "cuisine": "Bakery",
+  "lat": 37.8587029,
+  "lng": -122.2666984
+ },
+ "Tane Vegan Izakaya": {
+  "cuisine": "Vegan",
+  "lat": 37.8728113,
+  "lng": -122.2686736
+ },
+ "The Station Smashburger": {
+  "cuisine": "Burger",
+  "lat": 37.858911,
+  "lng": -122.245163
+ },
+ "Zhangliang Malatang": {
+  "cuisine": "Chinese",
+  "lat": 37.8686607,
+  "lng": -122.267589
+ },
+ "Little Star Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.8905232,
+  "lng": -122.296932
+ },
+ "Fournée Bakery": {
+  "cuisine": "Bakery",
+  "lat": 37.8587789,
+  "lng": -122.2441091
+ },
+ "A16": {
+  "cuisine": "Italian",
+  "lat": 37.8393466,
+  "lng": -122.2510677
+ },
+ "Belotti Bottega": {
+  "cuisine": "Italian",
+  "lat": 37.831834,
+  "lng": -122.245275
+ },
+ "Evergreen Cafe": {
+  "cuisine": "Cafe",
+  "lat": 37.874469,
+  "lng": -122.2935904
+ },
+ "KoJa Kitchen": {
+  "cuisine": "Korean",
+  "lat": 37.8671618,
+  "lng": -122.258602
+ },
+ "Momo Masalas": {
+  "cuisine": "Nepali",
+  "lat": 37.8754473,
+  "lng": -122.2598384
+ },
+ "Noodle Dynasty": {
+  "cuisine": "Chinese",
+  "lat": 37.8663889,
+  "lng": -122.2589208
+ },
+ "Mezzo": {
+  "cuisine": "American",
+  "lat": 37.866179,
+  "lng": -122.2587883
+ },
+ "O2 Eatery": {
+  "cuisine": "American",
+  "lat": 37.8910261,
+  "lng": -122.2810754
+ },
+ "Blondie's Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.8680186,
+  "lng": -122.259166
+ },
+ "The Hidden Cafe": {
+  "cuisine": "Cafe",
+  "lat": 37.8686323,
+  "lng": -122.2869005
+ },
+ "La Marcha Tapas Bar": {
+  "cuisine": "Spanish",
+  "lat": 37.8686298,
+  "lng": -122.2922432
+ },
+ "Sesame Tiny Bakery": {
+  "cuisine": "Bakery",
+  "lat": 37.8599732,
+  "lng": -122.2938773
+ },
+ "Tanzie's Cafe": {
+  "cuisine": "American",
+  "lat": 37.8622402,
+  "lng": -122.2815502
+ },
+ "Kimchi Garden": {
+  "cuisine": "Korean",
+  "lat": 37.8681342,
+  "lng": -122.2582963
+ },
+ "Doyle Street Cafe": {
+  "cuisine": "American",
+  "lat": 37.8381288,
+  "lng": -122.2869574
+ },
+ "Homemade Cafe": {
+  "cuisine": "Cafe",
+  "lat": 37.8630171,
+  "lng": -122.281438
+ },
+ "Freshroll Rolls & Bowls": {
+  "cuisine": "Vietnamese",
+  "lat": 37.8681386,
+  "lng": -122.259193
+ },
+ "La Mission": {
+  "cuisine": "Mexican",
+  "lat": 37.8698476,
+  "lng": -122.2879239
+ },
+ "Mind Coffee": {
+  "cuisine": "Coffee",
+  "lat": 37.8757785,
+  "lng": -122.2604283
+ },
+ "Dalian Restaurant": {
+  "cuisine": "Chinese",
+  "lat": 37.8770733,
+  "lng": -122.269164
+ },
+ "Farmhouse Kitchen Thai Cuisine": {
+  "cuisine": "Thai",
+  "lat": 37.8786064,
+  "lng": -122.2687902
+ },
+ "IKEA Restaurant": {
+  "cuisine": "Swedish",
+  "lat": 37.8317236,
+  "lng": -122.2919223
+ },
+ "Little Plearn": {
+  "cuisine": "Thai",
+  "lat": 37.8678903,
+  "lng": -122.2680176
+ },
+ "The Local Butcher Shop": {
+  "cuisine": "Deli",
+  "lat": 37.8781116,
+  "lng": -122.2693938
+ },
+ "Poke Parlor": {
+  "cuisine": "Hawaiian",
+  "lat": 37.8655219,
+  "lng": -122.2583932
+ },
+ "Angeline's Louisiana Kitchen": {
+  "cuisine": "Southern",
+  "lat": 37.8681472,
+  "lng": -122.268049
+ },
+ "IB's": {
+  "cuisine": "American",
+  "lat": 37.8680494,
+  "lng": -122.2585087
+ },
+ "Gather": {
+  "cuisine": "American",
+  "lat": 37.8694706,
+  "lng": -122.2661064
+ },
+ "Ippudo": {
+  "cuisine": "Ramen",
+  "lat": 37.871874,
+  "lng": -122.267579
+ },
+ "Grégoire": {
+  "cuisine": "French",
+  "lat": 37.8786554,
+  "lng": -122.268573
+ },
+ "Noodles Fresh": {
+  "cuisine": "Chinese",
+  "lat": 37.8650758,
+  "lng": -122.2673359
+ },
+ "U :Dessert Story": {
+  "cuisine": "Dessert",
+  "lat": 37.8741308,
+  "lng": -122.2683866
+ },
+ "Yogurt Park": {
+  "cuisine": "Frozen Yogurt",
+  "lat": 37.8680256,
+  "lng": -122.259875
+ },
+ "Flowerland Highwire Coffee Roasters": {
+  "cuisine": "Coffee",
+  "lat": 37.8904286,
+  "lng": -122.2913515
+ },
+ "Fava": {
+  "cuisine": "Mediterranean",
+  "lat": 37.8802114,
+  "lng": -122.2686313
+ },
+ "Good to Eat": {
+  "cuisine": "Taiwanese",
+  "lat": 37.8471257,
+  "lng": -122.290557
+ },
+ "Highwire Coffee Roasters": {
+  "cuisine": "Coffee",
+  "lat": 37.8904286,
+  "lng": -122.2913515
+ },
+ "Los Moles Beer Garden": {
+  "cuisine": "Beer Garden",
+  "lat": 37.8469532,
+  "lng": -122.2914028
+ },
+ "Mujiri": {
+  "cuisine": "Japanese",
+  "lat": 37.8481903,
+  "lng": -122.2856552
+ },
+ "Clark Kerr Campus Dining Center": {
+  "cuisine": "Dining Hall",
+  "lat": 37.864041,
+  "lng": -122.250147
+ },
+ "Cafe Leila": {
+  "cuisine": "Cafe",
+  "lat": 37.8723611,
+  "lng": -122.2930287
+ },
+ "Addis": {
+  "cuisine": "Ethiopian",
+  "lat": 37.8474063,
+  "lng": -122.2606309
+ },
+ "Burma Superstar": {
+  "cuisine": "Burmese",
+  "lat": 37.8347499,
+  "lng": -122.263181
+ },
+ "The Vault Cafe": {
+  "cuisine": "American",
+  "lat": 37.8495643,
+  "lng": -122.2714701
+ },
+ "Caffe Strada": {
+  "cuisine": "Coffee",
+  "lat": 37.8691109,
+  "lng": -122.2548636
+ },
+ "Cheese 'N' Stuff": {
+  "cuisine": "American",
+  "lat": 37.8671503,
+  "lng": -122.2603687
+ },
+ "Sweetgreen": {
+  "cuisine": "Salads",
+  "lat": 37.8740688,
+  "lng": -122.2687878
+ },
+ "Long Life Vegi House": {
+  "cuisine": "Chinese",
+  "lat": 37.8709372,
+  "lng": -122.2768708
+ },
+ "Peet's Coffee": {
+  "cuisine": "Coffee",
+  "lat": 37.8802469,
+  "lng": -122.2683403
+ },
+ "Triple Rock Brewing": {
+  "cuisine": "Brewery",
+  "lat": 37.873419,
+  "lng": -122.268746
+ },
+ "White Lotus Thai Cuisine": {
+  "cuisine": "Thai",
+  "lat": 37.8912655,
+  "lng": -122.2994787
+ },
+ "Impressions of Lan Zhou": {
+  "cuisine": "Chinese",
+  "lat": 37.8751784,
+  "lng": -122.260309
+ },
+ "Thai Basil": {
+  "cuisine": "Thai",
+  "lat": 37.8682154,
+  "lng": -122.2579847
+ },
+ "Baker & Commons": {
+  "cuisine": "American",
+  "lat": 37.8583459,
+  "lng": -122.2533348
+ },
+ "East Bay Spice Company": {
+  "cuisine": "Bar",
+  "lat": 37.8699516,
+  "lng": -122.266003
+ },
+ "Comal": {
+  "cuisine": "Mexican",
+  "lat": 37.8715585,
+  "lng": -122.2685222
+ },
+ "Everett and Jones BBQ": {
+  "cuisine": "BBQ",
+  "lat": 37.8697015,
+  "lng": -122.292531
+ },
+ "Lavender Bakery": {
+  "cuisine": "Bakery",
+  "lat": 37.8912169,
+  "lng": -122.2794208
+ },
+ "Tamaleria Azteca": {
+  "cuisine": "Mexican",
+  "lat": 37.8426366,
+  "lng": -122.2748823
+ },
+ "Kitchen Story": {
+  "cuisine": "American",
+  "lat": 37.8407011,
+  "lng": -122.251234
+ },
+ "Bageltopia": {
+  "cuisine": "Bagels",
+  "lat": 37.8703635,
+  "lng": -122.2840807
+ },
+ "Forest Tea Bar": {
+  "cuisine": "Boba",
+  "lat": 37.8614713,
+  "lng": -122.2669206
+ },
+ "Praaw Thai": {
+  "cuisine": "Thai",
+  "lat": 37.8815485,
+  "lng": -122.2907196
+ },
+ "Iyasare": {
+  "cuisine": "Japanese",
+  "lat": 37.8693229,
+  "lng": -122.3007771
+ },
+ "Picante": {
+  "cuisine": "Mexican",
+  "lat": 37.8780858,
+  "lng": -122.3011175
+ },
+ "Pupuseria El Platano": {
+  "cuisine": "Salvadoran",
+  "lat": 37.8715987,
+  "lng": -122.2696705
+ },
+ "The Line Cafe": {
+  "cuisine": "American",
+  "lat": 37.8560501,
+  "lng": -122.259485
+ },
+ "Hui Lau Shan": {
+  "cuisine": "Dessert",
+  "lat": 37.8681954,
+  "lng": -122.266233
+ },
+ "Crepevine": {
+  "cuisine": "Crepes",
+  "lat": 37.8781116,
+  "lng": -122.2693938
+ },
+ "Abe's Cafe": {
+  "cuisine": "Cafe",
+  "lat": 37.8754788,
+  "lng": -122.2603679
+ },
+ "Crossroads": {
+  "cuisine": "Dining Hall",
+  "lat": 37.866138,
+  "lng": -122.2562193
+ },
+ "Everytable": {
+  "cuisine": "American",
+  "lat": 37.8685174,
+  "lng": -122.2589807
+ },
+ "Impression of LanZhou Berkeley": {
+  "cuisine": "Chinese",
+  "lat": 37.8753462,
+  "lng": -122.2600012
+ },
+ "International House": {
+  "cuisine": "Dining Hall",
+  "lat": 37.8696822,
+  "lng": -122.2516988
+ },
+ "La Crêpe à moi": {
+  "cuisine": "Crepes",
+  "lat": 37.8754199,
+  "lng": -122.260356
+ },
+ "Marugame Udon": {
+  "cuisine": "Japanese",
+  "lat": 37.8737073,
+  "lng": -122.268348
+ },
+ "Pho K&K": {
+  "cuisine": "Vietnamese",
+  "lat": 37.8681342,
+  "lng": -122.2582963
+ },
+ "Sheng Kee Bakery": {
+  "cuisine": "Bakery",
+  "lat": 37.8684708,
+  "lng": -122.2589734
+ },
+ "Tea Hut": {
+  "cuisine": "Boba",
+  "lat": 37.874574,
+  "lng": -122.2683863
+ },
+ "Dumplings Express": {
+  "cuisine": "Chinese",
+  "lat": 37.8685517,
+  "lng": -122.2568246
+ },
+ "Asaka Sushi": {
+  "cuisine": "Japanese",
+  "lat": 37.8817127,
+  "lng": -122.2815411
+ },
+ "Lo Coco's Italian Restaurant": {
+  "cuisine": "Italian",
+  "lat": 37.8818145,
+  "lng": -122.2698557
+ },
+ "Via del Corso": {
+  "cuisine": "Italian",
+  "lat": 37.8750513,
+  "lng": -122.2689164
+ },
+ "Lucia's Berkeley": {
+  "cuisine": "Italian",
+  "lat": 37.8716358,
+  "lng": -122.2687074
+ },
+ "Ko Stop": {
+  "cuisine": "Korean",
+  "lat": 37.8680402,
+  "lng": -122.2599142
+ },
+ "La Burrita": {
+  "cuisine": "Mexican",
+  "lat": 37.8755667,
+  "lng": -122.2606291
+ },
+ "Nick's Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.8481789,
+  "lng": -122.2657467
+ },
+ "Souvenir Coffee Co.": {
+  "cuisine": "Coffee",
+  "lat": 37.8545315,
+  "lng": -122.2483864
+ },
+ "Forma Bakery": {
+  "cuisine": "Bakery",
+  "lat": 37.8362136,
+  "lng": -122.2622938
+ },
+ "Miharu Ice Cream": {
+  "cuisine": "Dessert",
+  "lat": 37.8576216,
+  "lng": -122.2530417
+ },
+ "Arinell Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.8701109,
+  "lng": -122.2677203
+ },
+ "Azure Hot Pot": {
+  "cuisine": "Chinese",
+  "lat": 37.8682252,
+  "lng": -122.2662261
+ },
+ "Fenton's Creamery": {
+  "cuisine": "Dessert",
+  "lat": 37.8279317,
+  "lng": -122.2499776
+ },
+ "Melt Me Creamery": {
+  "cuisine": "Dessert",
+  "lat": 37.872662,
+  "lng": -122.2732998
+ },
+ "Saigon Express": {
+  "cuisine": "Vietnamese",
+  "lat": 37.8714488,
+  "lng": -122.2674541
+ },
+ "Sushi Secrets": {
+  "cuisine": "Japanese",
+  "lat": 37.8708242,
+  "lng": -122.2684597
+ },
+ "Seniore's Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.8677986,
+  "lng": -122.2580749
+ },
+ "Banter Wine": {
+  "cuisine": "Wine Bar",
+  "lat": 37.9073588,
+  "lng": -122.3055731
+ },
+ "Hella Bagels": {
+  "cuisine": "Bagels",
+  "lat": 37.8857222,
+  "lng": -122.297217
+ },
+ "Hotsy Totsy Club": {
+  "cuisine": "Bar",
+  "lat": 37.8950338,
+  "lng": -122.3001978
+ },
+ "Sichuan Style Restaurant": {
+  "cuisine": "Chinese",
+  "lat": 37.8913348,
+  "lng": -122.2825604
+ },
+ "Chengdu Style Restaurant": {
+  "cuisine": "Chinese",
+  "lat": 37.8687663,
+  "lng": -122.2565942
+ },
+ "Cal Gyros Mediterranean": {
+  "cuisine": "Mediterranean",
+  "lat": 37.8682154,
+  "lng": -122.2579847
+ },
+ "HanKki(formerly T-toust)": {
+  "cuisine": "Korean",
+  "lat": 37.8680256,
+  "lng": -122.259875
+ },
+ "Lois the Pie Queen": {
+  "cuisine": "Southern",
+  "lat": 37.8447664,
+  "lng": -122.2729433
+ },
+ "Signal Coffee Roasters": {
+  "cuisine": "Coffee",
+  "lat": 37.8701496,
+  "lng": -122.267053
+ },
+ "Almare Gelato Italiano": {
+  "cuisine": "Dessert",
+  "lat": 37.8697574,
+  "lng": -122.2684651
+ },
+ "EZ Stop Deli": {
+  "cuisine": "Deli",
+  "lat": 37.868756,
+  "lng": -122.267607
+ },
+ "Katsumi Sushi": {
+  "cuisine": "Japanese",
+  "lat": 37.8682146,
+  "lng": -122.2580343
+ },
+ "La Val's Pizza": {
+  "cuisine": "Pizza",
+  "lat": 37.8754816,
+  "lng": -122.2605508
+ },
+ "Purple Kow": {
+  "cuisine": "Boba",
+  "lat": 37.866784,
+  "lng": -122.2582986
+ },
+ "Himalayan Bite": {
+  "cuisine": "Nepali",
+  "lat": 37.8668117,
+  "lng": -122.2589266
+ },
+ "Toss Noodle Bar": {
+  "cuisine": "Thai",
+  "lat": 37.8680215,
+  "lng": -122.2676651
+ },
+ "Racha Cafe": {
+  "cuisine": "Thai",
+  "lat": 37.8648543,
+  "lng": -122.2584343
+ },
+ "Xpression Indian": {
+  "cuisine": "Indian",
+  "lat": 37.8752461,
+  "lng": -122.260321
+ },
+ "Chicha San Chen": {
+  "cuisine": "Boba",
+  "lat": 37.8683267,
+  "lng": -122.2622519
+ },
+ "Chipotle": {
+  "cuisine": "Mexican",
+  "lat": 37.868371,
+  "lng": -122.2589578
+ },
+ "Dumplings Family": {
+  "cuisine": "Chinese",
+  "lat": 37.8681342,
+  "lng": -122.2582963
+ },
+ "HINODEYA Ramen Berkeley": {
+  "cuisine": "Ramen",
+  "lat": 37.8684214,
+  "lng": -122.2589657
+ },
+ "Insomnia Cookies": {
+  "cuisine": "Dessert",
+  "lat": 37.86877,
+  "lng": -122.2578976
+ },
+ "Li's Knife Cut Noodle": {
+  "cuisine": "Chinese",
+  "lat": 37.8702867,
+  "lng": -122.2671958
+ },
+ "Moku Hawaiian BBQ": {
+  "cuisine": "Hawaiian",
+  "lat": 37.8667533,
+  "lng": -122.259203
+ },
+ "Sizzling Lunch": {
+  "cuisine": "Japanese",
+  "lat": 37.8724692,
+  "lng": -122.2682248
+ },
+ "Anja's Kitchen": {
+  "cuisine": "American",
+  "lat": 37.8715378,
+  "lng": -122.2714394
+ },
+ "Donato and Co.": {
+  "cuisine": "Italian",
+  "lat": 37.857216,
+  "lng": -122.2536594
+ },
+ "Coffee Hut": {
+  "cuisine": "Coffee",
+  "lat": 37.8697574,
+  "lng": -122.2684651
+ },
+ "Pizza Guys": {
+  "cuisine": "Pizza",
+  "lat": 37.8690278,
+  "lng": -122.2917038
+ },
+ "Smoking Woods BBQ": {
+  "cuisine": "BBQ",
+  "lat": 37.8318316,
+  "lng": -122.2641075
+ },
+ "Prizefighter": {
+  "cuisine": "Bar",
+  "lat": 37.8491006,
+  "lng": -122.2920972
+ },
+ "Starter Bakery": {
+  "cuisine": "Bakery",
+  "lat": 37.8462243,
+  "lng": -122.2518213
+ },
+ "Gordo Taqueria": {
+  "cuisine": "Mexican",
+  "lat": 37.8909468,
+  "lng": -122.2894918
+ },
+ "Hashtag Poki": {
+  "cuisine": "Hawaiian",
+  "lat": 37.854331,
+  "lng": -122.2597055
+ },
+ "Thai Table": {
+  "cuisine": "Thai",
+  "lat": 37.8684704,
+  "lng": -122.2963222
+ },
+ "Barcote Ethiopian Restaurant": {
+  "cuisine": "Ethiopian",
+  "lat": 37.8508605,
+  "lng": -122.2601282
+ },
+ "Casa Barotti": {
+  "cuisine": "Peruvian-Italian",
+  "lat": 37.8509148,
+  "lng": -122.2526175
+ },
+ "Mugunghwa": {
+  "cuisine": "Korean",
+  "lat": 37.8321048,
+  "lng": -122.263174
+ },
+ "OX 9 LLanzhou Handpulled Noodles": {
+  "cuisine": "Chinese",
+  "lat": 37.8665655,
+  "lng": -122.2590273
+ },
+ "Yimm Thai": {
+  "cuisine": "Thai",
+  "lat": 37.8490331,
+  "lng": -122.2520177
+ },
+ "Ain't Normal Cafe": {
+  "cuisine": "Cafe",
+  "lat": 37.8409096,
+  "lng": -122.2514353
+ },
+ "CoRo Coffee Room": {
+  "cuisine": "Coffee",
+  "lat": 37.8627856,
+  "lng": -122.2973635
+ },
+ "Gilman Brewing Company": {
+  "cuisine": "Brewery",
+  "lat": 37.8794788,
+  "lng": -122.299851
+ },
+ "Great Notion Brewing": {
+  "cuisine": "Brewery",
+  "lat": 37.8665578,
+  "lng": -122.2993027
+ },
+ "Tenma Beer Project": {
+  "cuisine": "Brewery",
+  "lat": 37.8484476,
+  "lng": -122.2851376
+ },
+ "Wondrous Brewing Company": {
+  "cuisine": "Brewery",
+  "lat": 37.8403601,
+  "lng": -122.2875987
+ }
+}
