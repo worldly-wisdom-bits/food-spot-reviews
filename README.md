@@ -29,3 +29,6 @@ pip install pandas scikit-learn scipy matplotlib openpyxl
 
 ## Publish (free GitHub Pages)
 Repo must be **public** on a free GitHub plan. In the repo: Settings → Pages → Source: *Deploy from a branch* → `main` / `/docs`.
+
+## Presentation explorer
+The findings page supports K-means and Ward clustering at K=2–15, with real precomputed memberships and silhouette scores, plus held-out classification outcome filters. Run `python3 analysis/explorer.py` to regenerate the explorer data after the experiments. Coordinates have not been independently verified. Map tiles require internet; the review list and model explorer do not.

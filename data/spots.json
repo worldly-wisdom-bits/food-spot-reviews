@@ -248,11 +248,11 @@
   "id": 8,
   "name": "The Butcher’s Son Vegan Delicatessen & Bakery",
   "type": "Restaurant",
-  "cuisine": null,
+  "cuisine": "Vegan",
   "address": "1954 University Ave, Berkeley, CA 94704",
   "city": "Berkeley",
-  "lat": null,
-  "lng": null,
+  "lat": 37.8715378,
+  "lng": -122.2714394,
   "reviews": [
    {
     "src": "Reddit: \"favorite spots\" thread",
@@ -4740,11 +4740,11 @@
   "id": 122,
   "name": "Oh G burger",
   "type": "Restaurant",
-  "cuisine": null,
+  "cuisine": "Burger",
   "address": "1823 Solano Ave, Berkeley, CA 94707",
   "city": "Berkeley",
-  "lat": null,
-  "lng": null,
+  "lat": 37.8915887,
+  "lng": -122.2792611,
   "reviews": [
    {
     "src": "Reddit: \"100 restaurants\" list",
@@ -7988,11 +7988,11 @@
   "id": 237,
   "name": "OX 9 L州Lanzhou Handpulled Noodles",
   "type": "Restaurant",
-  "cuisine": null,
+  "cuisine": "Chinese",
   "address": "2404 Telegraph Ave, Berkeley, CA 94704",
   "city": "Berkeley",
-  "lat": null,
-  "lng": null,
+  "lat": 37.8665655,
+  "lng": -122.2590273,
   "reviews": [
    {
     "src": "Reddit: \"genuinely favorite\" thread",

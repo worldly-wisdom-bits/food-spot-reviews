@@ -17,15 +17,17 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
 .steps{display:flex;flex-wrap:wrap;gap:6px;margin:.6em 0}.steps span{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:13px}
 </style></head><body><main>
 <p><a href="index.html">← back to the faceted browser</a></p>
-<h1>What did the models see that my facets didn’t?</h1>
-<p class="lede">Classification and clustering experiment on 364 hand-coded comments about 245 Berkeley-area food spots (Reddit threads, a food blog, Beli, and word of mouth). Everything here is reproducible from <code>analysis/</code>.</p>
+<h1>Explore classification, clustering and retrieval</h1><p><a href="#bm25">Jump to BM25 retrieval evaluation</a></p>
+<p class="lede">Classification and clustering experiment on 364 collected comments about 245 Berkeley-area food spots (Reddit threads, a food blog, Beli, and word of mouth). Everything here is reproducible from <code>analysis/</code>.</p>
 
 <div class="callout"><b>Short version.</b>
 <ul style="margin:.4em 0 0;padding-left:1.2em">
 <li><b>Supervised:</b> a TF-IDF + logistic-regression classifier can rank comments by my axial codes better than chance, but it does <i>not</i> beat an “always say yes” baseline on F1 (0.36 vs 0.38 macro-F1). Only <i>quality</i>, <i>menu highlight</i> and <i>price conscious</i> have clear lexical signal.</li>
-<li><b>Unsupervised:</b> there are no natural clusters (silhouette has no peak or elbow), and the clusters that do appear track <i>which source a comment came from</i> far more than any of my facets.</li>
-<li><b>Facet problems:</b> Venue Type and Cuisine overlap; <i>slang</i> is a register, not a topic; <i>promotion</i> is really “meal/format.” My facets also have no slot for occasion, location/convenience, recommendation-as-list, or campus context.</li></ul></div>
+<li><b>Unsupervised:</b> the tested partitions show weak separation (silhouette has no clear peak), and the clusters that do appear track <i>which source a comment came from</i> more strongly than the other compared facets after accounting for chance.</li>
+<li><b>Complementary views:</b> custom facets support intentional browsing; clusters group comments by textual similarity. Neither replaces the other.</li></ul></div>
 
+<h2>Interactive model explorer</h2>
+<div id="explorer" class="callout"><label>View <select id="mode"><option value="cluster">Clustering</option><option value="class">Axial classification</option></select></label> <label id="algorithm-wrap">Algorithm <select id="algorithm"><option>K-means</option><option>Ward</option></select> K <select id="k"></select></label> <label>Group <select id="group"></select></label><p><label>Compare by <select id="facet"><option value="axial">Manual axial code</option><option value="type">Venue type</option><option value="cuisine">Cuisine</option><option value="src">Source</option></select></label> <label>Filter reviews <input id="query" type="search" placeholder="Spot or review text"></label></p><p id="diagnostic"></p><label id="outcome-wrap" hidden>Prediction outcome <select id="outcome"><option value="all">All evaluated reviews</option><option value="TP">True positive</option><option value="FP">False positive</option><option value="FN">False negative</option><option value="TN">True negative</option><option value="suggestion">Uncoded suggestions</option></select></label><p id="counts"></p><p id="terms"></p><div id="distribution"></div><div id="members" style="max-height:480px;overflow:auto"></div></div>
 <h2>1. Setup, following the classification procedure</h2>
 <div class="steps"><span>define categories</span><span>collect training data</span><span>represent data</span><span>train</span><span>evaluate</span><span>interpret</span><span>predict</span></div>
 <table>
@@ -51,7 +53,7 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
 <p><b>Reading it.</b> Macro-F1 is 0.36 ± 0.02 vs 0.38 for the trivial baseline, so at a fixed threshold the classifier is no better than labelling everything. Average precision says the model <i>does</i> rank positives above negatives for every code (AP exceeds prevalence), most clearly for <i>quality</i> and <i>price</i>. With 182 examples and a 13-example class, this is as much as I’d claim.</p>
 <h3>Do the other facets follow from the text?</h3>
 <p>Predicting <b>Venue type</b> from comment text: 74% accuracy vs 71% for always guessing “Restaurant” (no real signal). Predicting <b>Cuisine</b> (9 classes with ≥8 examples): 42% vs 22% majority, since people name dishes. Cuisine is something the text states; Venue type mostly isn’t.</p>
-<p><b>Model suggestions for the 52 uncoded comments:</b> the classifier predicts <i>no</i> axial code for 22 of them (42%). That is consistent with them falling outside my code book, which is the point of the next sections.</p>
+<p><b>Model suggestions for the 52 uncoded comments:</b> the classifier predicts <i>no</i> axial code for 22 of them (42%). A missing prediction is not evidence that a comment cannot be manually categorized.</p>
 
 <h2>3. Unsupervised: clustering the full collection, no labels</h2>
 <p>216 unique substantive comments (name-only mentions removed; they have no text to cluster). Median comment length is 88 characters.</p>
@@ -79,32 +81,11 @@ code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
 </table>
 <p class="mut">Spot-level check (all comments about a spot pooled, k=10): NMI with cuisine 0.37 vs 0.31 chance.</p>
 
-<h2>4. What the models surfaced that my facets had no slot for</h2>
-<ol>
-<li><b>Voice / genre of the source.</b> The most reliable structure in the text is <i>how people write</i>, not what they say: descriptive blog prose, enumerated list entries, terse thread replies, and Beli/friend reviews each form their own cluster. My code book describes <i>content</i> only. (Source is a facet in the browser, but it was never part of my coding scheme.)</li>
-<li><b>Campus economy.</b> A small cluster is about dining halls, <i>flex dollars</i> and takeout. <i>Price conscious</i> captures cost, not “accepts flex” or “student discount.”</li>
-<li><b>Occasion and meal-time.</b> A keyword-rule scan (a rule-based classifier, in the sense of the slides) finds breakfast/brunch/lunch/“special occasion” language in 14% of substantive comments. My <i>promotion</i> code, as learned by the classifier, is mostly <i>buffet / brunch / daily special</i>: it is really a meal-or-format code.</li>
-<li><b>Location and convenience</b> (near campus, on a bus line, “a bit of a trek”): 16% of substantive comments, and 21% of those carry no axial code. Several of my 52 uncoded comments are about exactly this.</li>
-<li><b>Recommendation as an act</b> (“deserves to be on this list”, “you need to branch out”, “time to try…”): about 18%. This is a speech-act dimension, not a property of the restaurant.</li>
-<li><b>Negative or lukewarm judgments.</b> Rare (about 3%; “stale”, “entirely corporate”, “flavors don’t match”), and half are uncoded. My code book has no valence slot. Rarity is itself an artefact of the sources: the threads ask for <i>favorites</i>.</li>
-</ol>
-<p class="mut">The rule scan is rough: keyword lists were seeded from the cluster terms and the 52 uncoded comments, so percentages are approximate and can over-count (words like “also” or “try”). 64% of the 39 unique uncoded-substantive comments hit at least one rule.</p>
-
-<h2>5. Where my facets impose structure the data doesn’t support</h2>
-<ol>
-<li><b>Venue type and Cuisine are not independent dimensions.</b> Of 83 non-restaurant venues, 62 have a cuisine value that just repeats the venue type (Bakery→Bakery 14/25, Cafe→Coffee/Cafe 20/24, Brewery/Bar→Brewery/Bar 13/19, Dessert 7/7, Boba 4/4, Dining Hall 4/4). Cuisine has 49 values, 16 of them used once. Cleaner design: <i>venue format</i> (restaurant, cafe, bakery, bar, dining hall…) × <i>cuisine / food</i> (Thai, pizza, pastry…).</li>
-<li><b>“Restaurant” is a catch-all</b> (161 of 245 spots), while Bistro (1) and Dessert Place (7) are near-empty. Text cannot tell them apart (74% vs 71% baseline).</li>
-<li><b><i>Slang</i> is a register, not a topic.</b> It co-occurs with <i>quality</i> (16 of 36 slang comments) and the classifier learns it only through two words (“goated”, “legit”). It describes <i>how</i> a person says “good,” so it belongs in a separate “tone” dimension.</li>
-<li><b>Axial codes are not mutually exclusive</b> (37% of comments have 2+), yet one-cluster-per-comment assumes exclusivity. That is part of why clusters and codes disagree (NMI 0.10).</li>
-<li><b>Too many fine-grained focused codes:</b> 211 distinct focused codes for 234 comments mean most are used once, so they are not usable as facets without another grouping level.</li>
-<li><b>The strongest signal is mention count,</b> not any content facet: 130 of 364 comments (36%) are name-only. “Times mentioned” is the best-supported facet in the collection.</li>
-</ol>
-
-<h2>6. Caveats</h2>
+<h2>4. Comparing induced structure with manual facets</h2><p>Source and writing genre cut across the chosen content labels. The dining-hall cluster illustrates campus context already represented by dining hall records. Venue type, slang and promotion remain intentional custom facets. Occasion, convenience and recommendation format are outside the selected facet scope by design.</p><h2>5. Different organizing principles</h2><p>Manual axial codes can overlap, whereas K-means assigns one cluster per unique substantive comment. Low agreement therefore does not establish that the manual categories are unsupported. The experiments test how readily text alone reproduces those distinctions, not whether the distinctions are useful for browsing.</p><h2>6. Caveats</h2>
 <ul>
 <li>Small data: 182 labeled comments, one coder (me), no inter-annotator agreement. Per-label F1 for <i>promotion</i> (n=13) swings by ±0.12 across CV repeats.</li>
 <li>Sparse representation: TF-IDF cannot match “cheap” with “student budget”. Sentence embeddings or an LLM classifier are the obvious next step.</li>
 <li>Cuisine labels were assigned when building the map, not during open coding, so they are a second labelling pass.</li>
 <li>Sources are favorites-seeking prompts and one blog, so the collection over-represents praise and Berkeley-near-campus spots.</li>
 </ul>
-</main></body></html>
+<h2 id="bm25">7. BM25 retrieval evaluation</h2><p>BM25 ranks documents by query-term evidence, accounting for term rarity, frequency saturation and document length. These are supplied retrieval results, not a new BM25 run. Relevance is judged relative to each information need, not an axial label.</p><p>Across ten queries and 100 retrieved records: 52 relevant, 46 irrelevant, two unjudged. Mean precision@10 lies between 0.52 and 0.54 depending on the missing judgments; pooled judged-only precision is 52/98 = 53.1%. Recall cannot be calculated without judgments for the rest of the collection.</p><div class="callout"><label>Query <select id="bm-query"></select></label><p id="bm-need"></p><p id="bm-metrics"></p><label>Clustering algorithm <select id="bm-alg"><option>K-means</option><option>Ward</option></select></label> <label>K <select id="bm-k"></select></label><h3>Retrieved results by cluster</h3><table><thead><tr><th>Group</th><th>Relevant</th><th>Irrelevant</th><th>Unjudged</th></tr></thead><tbody id="bm-dist"></tbody></table><h3>Inspect retrieved reviews</h3><div style="overflow:auto"><table><thead><tr><th>CSV order / ID</th><th>Document</th><th>Judgment</th><th>Cluster and axial codes</th></tr></thead><tbody id="bm-rows"></tbody></table></div></div><p>95 of 100 retrieval records uniquely match a review using normalized text or spot name plus text; five are ambiguous and are not assigned labels. Cluster numbers are local to the selected partition. The CSV does not explicitly contain ranks or BM25 scores; displayed order follows the file. These comparisons are descriptive, not evidence that clustering or classification improves retrieval.</p></main><script src="data/spots.js"></script><script src="data/model-terms.js"></script><script src="data/partitions.js"></script><script src="data/model-explorer.js"></script><script src="data/bm25.js"></script><script src="data/bm25-explorer.js"></script></body></html>

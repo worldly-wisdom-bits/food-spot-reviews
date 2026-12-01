@@ -1213,5 +1213,20 @@
   "cuisine": "Brewery",
   "lat": 37.8403601,
   "lng": -122.2875987
+ },
+ "The Butcher’s Son Vegan Delicatessen & Bakery": {
+  "cuisine": "Vegan",
+  "lat": 37.8715378,
+  "lng": -122.2714394
+ },
+ "Oh G burger": {
+  "cuisine": "Burger",
+  "lat": 37.8915887,
+  "lng": -122.2792611
+ },
+ "OX 9 L州Lanzhou Handpulled Noodles": {
+  "cuisine": "Chinese",
+  "lat": 37.8665655,
+  "lng": -122.2590273
  }
 }
