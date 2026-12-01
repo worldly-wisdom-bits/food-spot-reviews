@@ -1,0 +1,984 @@
+{
+ "axial_cv": [
+  {
+   "label": "menu highlight",
+   "n": 104,
+   "precision": 0.6956521739130435,
+   "recall": 0.7692307692307693,
+   "f1": 0.730593607305936,
+   "base_f1": 0.7272727272727273
+  },
+  {
+   "label": "price conscious",
+   "n": 28,
+   "precision": 0.7272727272727273,
+   "recall": 0.2857142857142857,
+   "f1": 0.41025641025641024,
+   "base_f1": 0.0
+  },
+  {
+   "label": "promotion",
+   "n": 13,
+   "precision": 1.0,
+   "recall": 0.15384615384615385,
+   "f1": 0.26666666666666666,
+   "base_f1": 0.0
+  },
+  {
+   "label": "quality",
+   "n": 63,
+   "precision": 0.6938775510204082,
+   "recall": 0.5396825396825397,
+   "f1": 0.6071428571428571,
+   "base_f1": 0.0
+  },
+  {
+   "label": "slang",
+   "n": 36,
+   "precision": 0.5,
+   "recall": 0.05555555555555555,
+   "f1": 0.1,
+   "base_f1": 0.0
+  },
+  {
+   "label": "vibe",
+   "n": 37,
+   "precision": 0.5714285714285714,
+   "recall": 0.21621621621621623,
+   "f1": 0.3137254901960784,
+   "base_f1": 0.0
+  }
+ ],
+ "axial_macro_f1": 0.40473083859465814,
+ "axial_micro_f1": 0.5630252100840336,
+ "axial_base_macro_f1": 0.12121212121212122,
+ "axial_n": 182,
+ "axial_unique_comments": 177,
+ "axial_top_terms": {
+  "menu highlight": [
+   "sandwiches",
+   "pastries",
+   "burritos",
+   "hot",
+   "ice",
+   "pancakes",
+   "dessert",
+   "matcha"
+  ],
+  "price conscious": [
+   "cheap",
+   "prices",
+   "worth",
+   "service",
+   "affordable",
+   "service affordable",
+   "value",
+   "price"
+  ],
+  "promotion": [
+   "buffet",
+   "brunch",
+   "daily sandwich",
+   "jot",
+   "daily",
+   "breakfast brunch",
+   "la breakfast",
+   "hot pot"
+  ],
+  "quality": [
+   "best",
+   "bay",
+   "goat",
+   "fave",
+   "goated",
+   "berkeley",
+   "super",
+   "food"
+  ],
+  "slang": [
+   "goat",
+   "goated",
+   "damn good",
+   "legit",
+   "damn",
+   "legit matcha",
+   "bomb",
+   "gregoire"
+  ],
+  "vibe": [
+   "wall",
+   "favorite",
+   "bit",
+   "end",
+   "favorite busy",
+   "higher end",
+   "higher",
+   "hole wall"
+  ]
+ },
+ "uncoded_pred_none": 22,
+ "uncoded_n": 52,
+ "type_clf": {
+  "n": 221,
+  "classes": 4,
+  "acc": 0.7375565610859729,
+  "majority": 0.7058823529411765,
+  "macro_f1": 0.3300865800865801
+ },
+ "cuisine_clf": {
+  "n": 129,
+  "classes": 9,
+  "acc": 0.4186046511627907,
+  "majority": 0.2248062015503876,
+  "macro_f1": 0.36030592501180736
+ },
+ "cluster_n": 216,
+ "kmeans_sil": {
+  "2": 0.03917582870085556,
+  "3": 0.051486072546115834,
+  "4": 0.05724486931567442,
+  "5": 0.0680100435580559,
+  "6": 0.061725720289450475,
+  "7": 0.08387775080258664,
+  "8": 0.08496020524690585,
+  "9": 0.09595434088879273,
+  "10": 0.1146220889131251,
+  "11": 0.11496999570294113,
+  "12": 0.12861408624792414,
+  "13": 0.12689233939022115,
+  "14": 0.14479534634255528,
+  "15": 0.1464865814915713
+ },
+ "km_clusters": {
+  "0": {
+   "size": 17,
+   "terms": [
+    "good",
+    "pretty good",
+    "pretty",
+    "really good",
+    "really",
+    "food",
+    "damn",
+    "dessert"
+   ],
+   "examples": [
+    "Original pollo is pretty good and fairly priced diner",
+    "honestly when i was a stressed undergrad nothing worked better as a pick me up than a strawberry banana nutella waffle from Little Gem. it\u2019s",
+    "Gypsy's Trattoria Italiana: everything is good (just good) but the reason I go back over, and over, ... and over is because of their Godfath"
+   ]
+  },
+  "1": {
+   "size": 14,
+   "terms": [
+    "great",
+    "fries",
+    "amazing",
+    "gilman",
+    "fun",
+    "does",
+    "restaurants",
+    "fieldwork"
+   ],
+   "examples": [
+    "For a fun beer garden go to Headlands Brewing at 1280 Gilman.",
+    "Cellarmaker is one of the best breweries in the country. Fieldwork is solid too. Oakland is nearby and has a bunch that are also great \u2014 Ori",
+    "Timeless coffee (in oakland but close enough). You can get great beans at berkeley bowl (grocery store) or whole foods."
+   ]
+  },
+  "2": {
+   "size": 17,
+   "terms": [
+    "food",
+    "cafe",
+    "fast",
+    "indian",
+    "eat",
+    "yummy",
+    "yummy food",
+    "salty"
+   ],
+   "examples": [
+    "Personally I prefer Kiraku over Ippuku. Better food, selection, and service!",
+    "The whole in the wall places are being replaced but Jot Mahal indian food fits, and is delish. Middle Eastern cafe too.",
+    "Vik\u2019s for Indian snack food and ambience"
+   ]
+  },
+  "3": {
+   "size": 19,
+   "terms": [
+    "pork",
+    "ice",
+    "chef",
+    "course",
+    "menu",
+    "perfectly",
+    "located",
+    "dessert"
+   ],
+   "examples": [
+    "Bread pudding at Third Culture",
+    "Momo Masalas on Hearst(Pork Rib or Chili Pork)",
+    "And of course there's Yogurt Park."
+   ]
+  },
+  "4": {
+   "size": 11,
+   "terms": [
+    "thought",
+    "flex dollars",
+    "dollars",
+    "flex",
+    "ordered",
+    "got",
+    "quality",
+    "quite"
+   ],
+   "examples": [
+    "Probably the best dining hall on campus, aside from International House. Great selection and good quality food. Good for brunch. Takes flex+",
+    "Not very good. Ordered takeout and thought the noodles were stale. Dined in, noodle quality was about the same. They do have a discount for ",
+    "Got a nutella crepe, thought it was quite nice. Reminded me of my time in Paris"
+   ]
+  },
+  "5": {
+   "size": 112,
+   "terms": [
+    "la",
+    "breakfast",
+    "best",
+    "berkeley",
+    "burritos",
+    "place",
+    "sandwiches",
+    "bay"
+   ],
+   "examples": [
+    "Bongo Burger does a decent breakfast special",
+    "I absolutely LOVED eating at Sliver when I was a student at Berkeley.",
+    "God it\u2019s so sad that there\u2019s not a decent diner near campus Second Lois or you could go to Rudy\u2019s in Emeryville."
+   ]
+  },
+  "6": {
+   "size": 8,
+   "terms": [
+    "pastries",
+    "good",
+    "great pastries",
+    "simple",
+    "rotha",
+    "great",
+    "french",
+    "sandwiches"
+   ],
+   "examples": [
+    "I would add My Coffee Roastery on Martin Luther King and Addison, that family does some wildly good roasts and pastries.",
+    "Occasionally standing in line at Acme Bread for things they don\u2019t sell wholesale, like the \u201chella wet\u201d levain, Upstairs bread, holiday speci",
+    "Belmo Cafe for French/Algerian pastries and some simple sandwiches"
+   ]
+  },
+  "7": {
+   "size": 18,
+   "terms": [
+    "just",
+    "list",
+    "point",
+    "japanese",
+    "end",
+    "bowl",
+    "berkeley",
+    "vegan"
+   ],
+   "examples": [
+    "Butchers Son in Berkeley deserves to be on this list.",
+    "Kirala is the best Japanese food in Berkeley, also near Berkeley bowl.",
+    "Cafe Jolie: OK. This one is on Alameda island so it's well outside, but their Spinach Eggs Benedict is on repeat for me."
+   ]
+  }
+ },
+ "hc_clusters": {
+  "0": {
+   "size": 33,
+   "terms": [
+    "good",
+    "pastries",
+    "got",
+    "pretty",
+    "pretty good",
+    "flex dollars",
+    "dollars",
+    "flex"
+   ],
+   "examples": [
+    "I would add My Coffee Roastery on Martin Luther King and Addison, that family does some wildly good roasts and pastries.",
+    "God it\u2019s so sad that there\u2019s not a decent diner near campus Second Lois or you could go to Rudy\u2019s in Emeryville.",
+    "Occasionally standing in line at Acme Bread for things they don\u2019t sell wholesale, like the \u201chella wet\u201d levain, Upstairs bread, holiday speci"
+   ]
+  },
+  "1": {
+   "size": 26,
+   "terms": [
+    "place",
+    "just",
+    "bay",
+    "sandwich",
+    "bit",
+    "korean",
+    "point",
+    "best"
+   ],
+   "examples": [
+    "Bangkok by the Bay, which is a bit fancier than most.",
+    "once again backing tsuruya. have this place has been super lowk and yet the best bowl or ramen i\u2019ve had in the bay dare i say. nobody here h",
+    "Brenda's - Cajun: A S.F. original location and their east bay expansion is in south Piedmont. near Pill hill in Oakland. Pricey but I think "
+   ]
+  },
+  "2": {
+   "size": 79,
+   "terms": [
+    "breakfast",
+    "burritos",
+    "sandwiches",
+    "pizza",
+    "food",
+    "bbq",
+    "imm",
+    "wall"
+   ],
+   "examples": [
+    "Bongo Burger does a decent breakfast special",
+    "cheese board\u2019s peach/arugula/gouda/lemon zest pie",
+    "Emilia\u2019s pizzeria (probably the best pizza in Berkeley after cheese board\u2019s peach/arugula/gouda/lemon zest pie)"
+   ]
+  },
+  "3": {
+   "size": 10,
+   "terms": [
+    "portions",
+    "big",
+    "value",
+    "super",
+    "high",
+    "huge",
+    "money",
+    "value money"
+   ],
+   "examples": [
+    "Las caba\u00f1as for Mexican (specifically their super quesadillas with birria meat) will always be a treat.",
+    "I\u2019m a big fan of Noodle Fresh. Excellent fusion take on Cantonese cuisine.",
+    "Cheap, high value foods: Saigon express banh mi"
+   ]
+  },
+  "4": {
+   "size": 23,
+   "terms": [
+    "berkeley",
+    "great",
+    "oakland",
+    "best",
+    "love",
+    "gilman",
+    "fries",
+    "thai"
+   ],
+   "examples": [
+    "I absolutely LOVED eating at Sliver when I was a student at Berkeley.",
+    "For a fun beer garden go to Headlands Brewing at 1280 Gilman.",
+    "Cellarmaker is one of the best breweries in the country. Fieldwork is solid too. Oakland is nearby and has a bunch that are also great \u2014 Ori"
+   ]
+  },
+  "5": {
+   "size": 8,
+   "terms": [
+    "la",
+    "tacos",
+    "la shattuck",
+    "la note",
+    "note",
+    "shattuck",
+    "price",
+    "brunch"
+   ],
+   "examples": [
+    "La Note (breakfast/brunch only)",
+    "La Note on Shattuck(Ham and Cheese Omelette or Brioche French Toast)",
+    "La Mission for tacos/Mexican"
+   ]
+  },
+  "6": {
+   "size": 22,
+   "terms": [
+    "food",
+    "really",
+    "albany",
+    "indian",
+    "cafe",
+    "really good",
+    "coro",
+    "hit"
+   ],
+   "examples": [
+    "Vik\u2019s for Indian snack food and ambience",
+    "Sam\u2019s log cabin (Albany. 18 bus stops by it)",
+    "Patisserie Rotha - french bakery in El Cerrito, or is it Albany? across from Sprouts. It's run by an English bloke. they open in the morning"
+   ]
+  },
+  "7": {
+   "size": 15,
+   "terms": [
+    "ice",
+    "chef",
+    "course",
+    "menu",
+    "dessert",
+    "bread",
+    "pudding",
+    "located"
+   ],
+   "examples": [
+    "Bread pudding at Third Culture",
+    "And of course there's Yogurt Park.",
+    "Hui Lau Shan mango dessert! You can't go wrong with anything on their menu."
+   ]
+  }
+ },
+ "nmf_topics": {
+  "0": [
+   "oakland",
+   "berkeley",
+   "best",
+   "bowl",
+   "japanese",
+   "berkeley bowl",
+   "downtown berkeley",
+   "beans"
+  ],
+  "1": [
+   "good",
+   "pretty",
+   "pretty good",
+   "dessert",
+   "bit",
+   "got",
+   "damn",
+   "priced"
+  ],
+  "2": [
+   "la",
+   "burritos",
+   "tacos",
+   "price",
+   "pay",
+   "la shattuck",
+   "la note",
+   "brunch"
+  ],
+  "3": [
+   "food",
+   "indian",
+   "fast",
+   "cafe",
+   "service",
+   "salty",
+   "really",
+   "ambience"
+  ],
+  "4": [
+   "like",
+   "place",
+   "bbq",
+   "just",
+   "pork",
+   "cuisine",
+   "korean",
+   "opened"
+  ],
+  "5": [
+   "breakfast",
+   "sandwiches",
+   "cheap",
+   "lunch",
+   "amazing",
+   "special",
+   "burritos",
+   "breakfast burritos"
+  ],
+  "6": [
+   "great",
+   "fries",
+   "pastries",
+   "thai",
+   "restaurants",
+   "does",
+   "place",
+   "great pastries"
+  ],
+  "7": [
+   "wall",
+   "hole wall",
+   "hole",
+   "favorite",
+   "sandwiches",
+   "pizza",
+   "shattuck",
+   "spot"
+  ]
+ },
+ "facet_agreement": {
+  "axial1": {
+   "km": {
+    "nmi": 0.09906920756329393,
+    "ari": 0.005886795608591258
+   },
+   "hc": {
+    "nmi": 0.08996454976802157,
+    "ari": 0.04479131543060858
+   },
+   "nmf": {
+    "nmi": 0.10982314528770062,
+    "ari": 0.0648152394467702
+   }
+  },
+  "type": {
+   "km": {
+    "nmi": 0.15339433295494292,
+    "ari": 0.11462806087293237
+   },
+   "hc": {
+    "nmi": 0.12733678233251,
+    "ari": 0.05988226587116997
+   },
+   "nmf": {
+    "nmi": 0.10309182958761073,
+    "ari": 0.01375044777269082
+   }
+  },
+  "cuisine": {
+   "km": {
+    "nmi": 0.25811312429293143,
+    "ari": 0.011240372743151712
+   },
+   "hc": {
+    "nmi": 0.2835463238293859,
+    "ari": 0.02405338742450835
+   },
+   "nmf": {
+    "nmi": 0.27980402477439587,
+    "ari": 0.017239801144705847
+   }
+  },
+  "src": {
+   "km": {
+    "nmi": 0.27145239273627286,
+    "ari": 0.07234823469986494
+   },
+   "hc": {
+    "nmi": 0.22064960932170866,
+    "ari": 0.07822126913675792
+   },
+   "nmf": {
+    "nmi": 0.1426342988606219,
+    "ari": 0.03207725953574947
+   }
+  }
+ },
+ "km_kind": {
+  "axial-coded": {
+   "0": 12,
+   "1": 11,
+   "2": 14,
+   "3": 18,
+   "4": 7,
+   "5": 91,
+   "6": 8,
+   "7": 16
+  },
+  "uncoded-substantive": {
+   "0": 5,
+   "1": 3,
+   "2": 3,
+   "3": 1,
+   "4": 4,
+   "5": 21,
+   "6": 0,
+   "7": 2
+  }
+ },
+ "km_axial": {
+  "menu highlight": {
+   "0": 6,
+   "1": 4,
+   "2": 3,
+   "3": 16,
+   "4": 5,
+   "5": 54,
+   "6": 8,
+   "7": 8
+  },
+  "none": {
+   "0": 5,
+   "1": 3,
+   "2": 3,
+   "3": 1,
+   "4": 4,
+   "5": 21,
+   "6": 0,
+   "7": 2
+  },
+  "price conscious": {
+   "0": 2,
+   "1": 2,
+   "2": 3,
+   "3": 0,
+   "4": 0,
+   "5": 8,
+   "6": 0,
+   "7": 2
+  },
+  "promotion": {
+   "0": 0,
+   "1": 1,
+   "2": 0,
+   "3": 0,
+   "4": 2,
+   "5": 4,
+   "6": 0,
+   "7": 0
+  },
+  "quality": {
+   "0": 3,
+   "1": 2,
+   "2": 2,
+   "3": 1,
+   "4": 0,
+   "5": 13,
+   "6": 0,
+   "7": 5
+  },
+  "slang": {
+   "0": 1,
+   "1": 0,
+   "2": 2,
+   "3": 0,
+   "4": 0,
+   "5": 6,
+   "6": 0,
+   "7": 0
+  },
+  "vibe": {
+   "0": 0,
+   "1": 2,
+   "2": 4,
+   "3": 1,
+   "4": 0,
+   "5": 6,
+   "6": 0,
+   "7": 1
+  }
+ },
+ "spot_level": {
+  "n": 178,
+  "res": {
+   "6": {
+    "nmi_type": 0.12737446199888894,
+    "nmi_cuisine": 0.29329752240798135
+   },
+   "10": {
+    "nmi_type": 0.15361731916179774,
+    "nmi_cuisine": 0.37433441183608424
+   },
+   "15": {
+    "nmi_type": 0.20238205866192938,
+    "nmi_cuisine": 0.4440307445369464
+   }
+  }
+ },
+ "axial_rep": {
+  "macro_mean": 0.3632080949082438,
+  "macro_sd": 0.02115151408994841,
+  "per": {
+   "menu highlight": [
+    0.7384117673270867,
+    0.013148673741172538
+   ],
+   "price conscious": [
+    0.2658102229425759,
+    0.050647023137553884
+   ],
+   "promotion": [
+    0.185,
+    0.1212091855705114
+   ],
+   "quality": [
+    0.5850213025366441,
+    0.03025664159237628
+   ],
+   "slang": [
+    0.1283687479093038,
+    0.022295495934289724
+   ],
+   "vibe": [
+    0.2766365287338524,
+    0.06848054328301383
+   ]
+  },
+  "allpos": {
+   "menu highlight": 0.7272727272727273,
+   "price conscious": 0.26666666666666666,
+   "promotion": 0.13333333333333333,
+   "quality": 0.5142857142857142,
+   "slang": 0.3302752293577982,
+   "vibe": 0.3378995433789954
+  },
+  "allpos_macro": 0.3849555357158725
+ },
+ "perm_review_cuisine_km": [
+  0.21091657495453162,
+  0.23182546787303646
+ ],
+ "perm_review_source_km": [
+  0.07258456944735892,
+  0.0959079835745893
+ ],
+ "perm_review_type_km": [
+  0.0768683331759714,
+  0.09877247911399535
+ ],
+ "perm_spot_cuisine_k10": [
+  0.307925683734561,
+  0.3282657967717655
+ ],
+ "spot_cuisine_k10": 0.37433441183608424,
+ "n_spots": 245,
+ "type_counts": {
+  "Restaurant": 161,
+  "Bakery": 25,
+  "Cafe": 24,
+  "Brewery / Bar": 19,
+  "Dessert Place": 7,
+  "Dining Hall": 4,
+  "Boba Spot": 4,
+  "Bistro": 1
+ },
+ "cuisine_n": 49,
+ "cuisine_singletons": 16,
+ "type_cuisine_redundant": {
+  "Bakery": 14,
+  "Cafe": 20,
+  "Brewery / Bar": 13,
+  "Dessert Place": 7,
+  "Boba Spot": 4,
+  "Dining Hall": 4
+ },
+ "type_cuisine_table": {
+  "Restaurant": {}
+ },
+ "themes": [
+  {
+   "theme": "negative / disappointed",
+   "n": 6,
+   "pct": 0.027777777777777776,
+   "pct_with_axial_code": 0.5,
+   "pct_uncoded": 0.5,
+   "examples": [
+    "There is another curry joint next to campus called Nippon Curry, yet another \"from Japan\" transplant. But the ",
+    "I'm lame and still go to Peets, even though it is entirely corporate at this point",
+    "Pizza Di Laura. Expensive, but worth every penny. Get the Detroit Ray Jay. All other pizzas are basic now, and"
+   ]
+  },
+  {
+   "theme": "comparison / alternative",
+   "n": 14,
+   "pct": 0.06481481481481481,
+   "pct_with_axial_code": 1.0,
+   "pct_uncoded": 0.0,
+   "examples": [
+    "Bangkok by the Bay, which is a bit fancier than most.",
+    "Personally I prefer Kiraku over Ippuku. Better food, selection, and service!",
+    "Try Original Pollo\u2019s on Shattuck\u2014definitely appropriate for a student budget. It\u2019s more of a diner menu than y"
+   ]
+  },
+  {
+   "theme": "occasion / time of day",
+   "n": 31,
+   "pct": 0.14351851851851852,
+   "pct_with_axial_code": 0.8387096774193549,
+   "pct_uncoded": 0.16129032258064513,
+   "examples": [
+    "Bongo Burger does a decent breakfast special",
+    "jot mahal lunch buffet",
+    "Oakland Japanese restaurant Aburaya is currently doing a lunch pop-up at Spats in downtown Berkeley, or you ca"
+   ]
+  },
+  {
+   "theme": "campus / student context",
+   "n": 13,
+   "pct": 0.06018518518518518,
+   "pct_with_axial_code": 0.6153846153846154,
+   "pct_uncoded": 0.3846153846153846,
+   "examples": [
+    "I absolutely LOVED eating at Sliver when I was a student at Berkeley.",
+    "God it\u2019s so sad that there\u2019s not a decent diner near campus Second Lois or you could go to Rudy\u2019s in Emeryvill",
+    "Try Original Pollo\u2019s on Shattuck\u2014definitely appropriate for a student budget. It\u2019s more of a diner menu than y"
+   ]
+  },
+  {
+   "theme": "location / convenience",
+   "n": 34,
+   "pct": 0.1574074074074074,
+   "pct_with_axial_code": 0.7941176470588235,
+   "pct_uncoded": 0.20588235294117652,
+   "examples": [
+    "God it\u2019s so sad that there\u2019s not a decent diner near campus Second Lois or you could go to Rudy\u2019s in Emeryvill",
+    "Artis on 4th Street and the new Cafe Brusco on University at Milvia\u2014they also have bagels",
+    "I also love Funky Elephant near Gilman for Thai"
+   ]
+  },
+  {
+   "theme": "dietary",
+   "n": 6,
+   "pct": 0.027777777777777776,
+   "pct_with_axial_code": 0.8333333333333334,
+   "pct_uncoded": 0.16666666666666663,
+   "examples": [
+    "Donut Farm: vegan donuts and it's GOOOOD. They only offer the dense donuts on the weekdays but then make the f",
+    "Ippuku: japanese izakaya. Berkeley has the lovely disctinction of having 4 izakaya's (one is even vegan) and n",
+    "Kitava: gluten free and very vegan friendly. Up on Solano Avenue. Their Power Bowl (cringe name) is just delic"
+   ]
+  },
+  {
+   "theme": "recommending / list-making",
+   "n": 39,
+   "pct": 0.18055555555555555,
+   "pct_with_axial_code": 0.7948717948717948,
+   "pct_uncoded": 0.20512820512820518,
+   "examples": [
+    "I would add My Coffee Roastery on Martin Luther King and Addison, that family does some wildly good roasts and",
+    "Cellarmaker is one of the best breweries in the country. Fieldwork is solid too. Oakland is nearby and has a b",
+    "Oakland Japanese restaurant Aburaya is currently doing a lunch pop-up at Spats in downtown Berkeley, or you ca"
+   ]
+  },
+  {
+   "theme": "speed / service format",
+   "n": 25,
+   "pct": 0.11574074074074074,
+   "pct_with_axial_code": 0.72,
+   "pct_uncoded": 0.28,
+   "examples": [
+    "Personally I prefer Kiraku over Ippuku. Better food, selection, and service!",
+    "Occasionally standing in line at Acme Bread for things they don\u2019t sell wholesale, like the \u201chella wet\u201d levain,",
+    "Great China: elevated chinese food with prices to match. Totally worth AT LEAST one trip. Do note that they st"
+   ]
+  }
+ ],
+ "uncoded_unique": 39,
+ "uncoded_explained_by_themes": 0.6410256410256411,
+ "quality_with_negative": 0,
+ "axial_ap": {
+  "menu highlight": {
+   "ap": 0.8059978411660975,
+   "prevalence": 0.5714285714285714
+  },
+  "price conscious": {
+   "ap": 0.4402699742036753,
+   "prevalence": 0.15384615384615385
+  },
+  "promotion": {
+   "ap": 0.23160779328776107,
+   "prevalence": 0.07142857142857142
+  },
+  "quality": {
+   "ap": 0.6613715138612803,
+   "prevalence": 0.34615384615384615
+  },
+  "slang": {
+   "ap": 0.33091011585737623,
+   "prevalence": 0.1978021978021978
+  },
+  "vibe": {
+   "ap": 0.4317271985488344,
+   "prevalence": 0.2032967032967033
+  }
+ },
+ "km_source": {
+  "Beli": {
+   "0": 2,
+   "1": 1,
+   "2": 0,
+   "3": 0,
+   "4": 4,
+   "5": 7,
+   "6": 0,
+   "7": 0
+  },
+  "Direct": {
+   "0": 0,
+   "1": 1,
+   "2": 1,
+   "3": 0,
+   "4": 7,
+   "5": 3,
+   "6": 1,
+   "7": 0
+  },
+  "Travelling Foodie blog": {
+   "0": 0,
+   "1": 0,
+   "2": 0,
+   "3": 13,
+   "4": 0,
+   "5": 0,
+   "6": 0,
+   "7": 0
+  },
+  "r/ \"100 restaurants\" list": {
+   "0": 1,
+   "1": 2,
+   "2": 7,
+   "3": 0,
+   "4": 0,
+   "5": 26,
+   "6": 1,
+   "7": 15
+  },
+  "r/ \"favorite spots\"": {
+   "0": 4,
+   "1": 1,
+   "2": 4,
+   "3": 1,
+   "4": 0,
+   "5": 21,
+   "6": 0,
+   "7": 1
+  },
+  "r/ \"genuinely favorite\"": {
+   "0": 4,
+   "1": 2,
+   "2": 1,
+   "3": 5,
+   "4": 0,
+   "5": 23,
+   "6": 2,
+   "7": 1
+  },
+  "r/berkeley breakfast": {
+   "0": 5,
+   "1": 1,
+   "2": 0,
+   "3": 0,
+   "4": 0,
+   "5": 17,
+   "6": 0,
+   "7": 0
+  },
+  "r/berkeleyca recs": {
+   "0": 1,
+   "1": 6,
+   "2": 4,
+   "3": 0,
+   "4": 0,
+   "5": 15,
+   "6": 4,
+   "7": 1
+  }
+ }
+}
