@@ -82,12 +82,12 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/spots.js?v=bm25-2"></script>
-<script src="data/locations.js?v=bm25-2"></script>
+<script src="data/locations.js?v=artis-fixed-20261214"></script>
 <script>
 const S=window.SPOTS;
 let localLocations={};try{localLocations=JSON.parse(localStorage.getItem('food-spots-location-fixes-v1')||'{}')}catch(e){}
 /* verified locations (written by locations.html, see README): override the original pins for every visitor */
-S.forEach(s=>{const L=localLocations[s.name]||(window.LOCATIONS||{})[s.name];s.locStatus=L?L.status:(s.approx?'approximate':'unchecked');if(L&&L.lat!=null){s.lat=L.lat;s.lng=L.lng}});
+S.forEach(s=>{const L=(window.LOCATIONS||{})[s.name]||localLocations[s.name];s.locStatus=L?L.status:(s.approx?'approximate':'unchecked');if(L&&L.lat!=null){s.lat=L.lat;s.lng=L.lng}});
 /* ---------- facet definitions: manual (hand-coded) vs automatic (model output) ---------- */
 const uniq=a=>[...new Set(a.filter(Boolean))];
 S.forEach(s=>{
