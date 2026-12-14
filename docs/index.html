@@ -81,13 +81,13 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
   <div id="drawer"><button id="dx" aria-label="Close">×</button><div id="dh"><h2></h2><div class="chips"></div><div id="dm" style="font-size:12px;color:var(--mut);margin-top:6px"></div></div><div id="db"></div></div></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data/spots.js?v=bm25-2"></script>
-<script src="data/locations.js?v=artis-fixed-20261214"></script>
+<script src="data/spots.js?v=coordinates-20261214-3"></script>
+<script src="data/locations.js?v=coordinates-20261214-3"></script>
 <script>
 const S=window.SPOTS;
-let localLocations={};try{localLocations=JSON.parse(localStorage.getItem('food-spots-location-fixes-v1')||'{}')}catch(e){}
+let localLocations={};try{localLocations=JSON.parse(localStorage.getItem('food-spots-location-fixes-v2')||'{}')}catch(e){}
 /* verified locations (written by locations.html, see README): override the original pins for every visitor */
-S.forEach(s=>{const L=(window.LOCATIONS||{})[s.name]||localLocations[s.name];s.locStatus=L?L.status:(s.approx?'approximate':'unchecked');if(L&&L.lat!=null){s.lat=L.lat;s.lng=L.lng}});
+S.forEach(s=>{const L=localLocations[s.name]||(window.LOCATIONS||{})[s.name];s.locStatus=L?L.status:(s.locStatus||(s.approx?'approximate':'unchecked'));if(L&&Number.isFinite(L.lat)&&Number.isFinite(L.lng)){s.lat=L.lat;s.lng=L.lng}});
 /* ---------- facet definitions: manual (hand-coded) vs automatic (model output) ---------- */
 const uniq=a=>[...new Set(a.filter(Boolean))];
 S.forEach(s=>{
@@ -233,7 +233,7 @@ async function checkPin(s){
  const g=[Number(j[0].lat),Number(j[0].lon)];if(!g.every(Number.isFinite))throw Error('Invalid coordinates');
  if(!confirm('Move '+s.name+' to this address match?\n'+j[0].display_name))return;
  s.lat=g[0];s.lng=g[1];s.locStatus='corrected';localLocations[s.name]={lat:s.lat,lng:s.lng,status:s.locStatus};
- try{localStorage.setItem('food-spots-location-fixes-v1',JSON.stringify(localLocations))}catch(e){}
+ try{localStorage.setItem('food-spots-location-fixes-v2',JSON.stringify(localLocations))}catch(e){}
  render();if(map)map.setView(g,16);openSpot(s);
  }catch(e){o.textContent=' Correction failed; original pin retained.'}finally{if(btn)btn.disabled=false}
 }
