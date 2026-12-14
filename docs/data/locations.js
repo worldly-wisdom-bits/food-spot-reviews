@@ -277,7 +277,7 @@ window.LOCATIONS={
   "Crossroads": {
     "lat": 37.866138,
     "lng": -122.2562193,
-    "status": "verified"
+    "status": "manual"
   },
   "Dalian Restaurant": {
     "lat": 37.8770733,
@@ -545,8 +545,8 @@ window.LOCATIONS={
     "status": "manual"
   },
   "Insomnia Cookies": {
-    "lat": 37.8688,
-    "lng": -122.2583,
+    "lat": 37.868830901456256,
+    "lng": -122.25751751661302,
     "status": "manual"
   },
   "International House": {
