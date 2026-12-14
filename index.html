@@ -213,7 +213,7 @@ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.que
 const qi=document.getElementById('qi');let tm;
 function runQ(v){st.q=v.trim();st.scores=st.q?bm25(st.q):null;if(st.scores)document.querySelector('#tabs button[data-t=l]').click();render()}
 qi.oninput=e=>{clearTimeout(tm);tm=setTimeout(()=>runQ(e.target.value),150)};
-['cheap breakfast burrito','vegan donuts','good for students with flex dollars','fancy date night','late night noodles','best beer garden','pastries and coffee'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{qi.value=t;runQ(t)};document.getElementById('ex').appendChild(b)});
+['cheap breakfast burrito','vegan donuts','good for students with flex dollars','fancy date night','best beer garden','pastries and coffee'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{qi.value=t;runQ(t)};document.getElementById('ex').appendChild(b)});
 document.getElementById('radius').oninput=e=>{st.radius=+e.target.value;document.getElementById('dout').textContent=st.radius?st.radius+' mi':'anywhere';render()};
 document.getElementById('center').onchange=e=>{st.center=e.target.value.split(',').map(Number);if(centreMarker)centreMarker.setLatLng(st.center);if(map)map.setView(st.center);render()};
 document.getElementById('reset').onclick=()=>{FACETS.forEach(f=>sel[f.k].clear());st.radius=0;document.getElementById('radius').value=0;document.getElementById('dout').textContent='anywhere';qi.value='';st.q='';st.scores=null;render()};
