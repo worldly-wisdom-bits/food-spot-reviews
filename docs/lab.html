@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clustering &amp; Classification Lab — Berkeley Food Spots</title>
+<style>
+:root{--ink:#1b1f24;--mut:#667085;--line:#e4e7ec;--acc:#1f6feb;--bg:#fff;--soft:#f6f8fb;--warn:#b45309;--ok:#157f3b;--bad:#c2332b}
+@media (prefers-color-scheme:dark){:root{--ink:#e8ebef;--mut:#9aa4b2;--line:#2b323b;--acc:#6ea8ff;--bg:#14171b;--soft:#1b2026;--warn:#f5b25a;--ok:#4cc27a;--bad:#ff7b72}}
+*{box-sizing:border-box}html,body{margin:0}
+body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--acc)}
+header{display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:16px;margin:0}header nav{margin-left:auto;display:flex;gap:12px;font-size:13px}
+#tabs{display:flex;gap:4px}#tabs button{border:1px solid var(--line);background:var(--soft);color:var(--mut);padding:6px 14px;border-radius:8px;cursor:pointer;font-size:13px}
+#tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#app{display:flex;align-items:flex-start}
+#ctl{width:310px;flex:0 0 310px;padding:12px 14px 40px;border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto}
+#main{flex:1;min-width:0;padding:14px 18px 60px}
+.sec{margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sec h2{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:0 0 8px}
+.sec h2 small{text-transform:none;letter-spacing:0;font-weight:400;display:block;margin-top:2px}
+label.f{display:block;margin:7px 0 2px;font-size:12.5px}
+select,input[type=text],textarea{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.chk{display:flex;gap:7px;align-items:center;margin:6px 0;font-size:13px}
+button.b{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:6px 10px;cursor:pointer;font-size:12.5px}
+button.b:hover{border-color:var(--acc);color:var(--acc)}button.b.p{background:var(--acc);color:#fff;border-color:var(--acc)}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.hint{color:var(--mut);font-size:11.5px;margin:3px 0 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0 0 14px;background:var(--bg)}
+.card h3{margin:0 0 6px;font-size:14px}.card h3 small{font-weight:400;color:var(--mut);margin-left:6px}
+.grid{display:grid;gap:14px}.g2{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+@media(max-width:1100px){.g2{grid-template-columns:1fr}#app{flex-direction:column}#ctl{width:100%;flex:none;height:auto;position:static}}
+canvas{width:100%;border:1px solid var(--line);border-radius:8px;background:var(--soft);display:block}
+#tip{position:fixed;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12px;max-width:340px;box-shadow:0 4px 14px #0003;display:none;z-index:9}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;margin-top:6px;color:var(--mut)}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.stat{display:inline-block;margin:0 16px 6px 0}.stat b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--mut)}
+table{border-collapse:collapse;font-size:12.5px;width:100%}th,td{padding:4px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:11px;color:var(--mut);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.pill{display:inline-block;border-radius:99px;padding:0 8px;margin:1px 3px 1px 0;font-size:11.5px;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.pill.w{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.cl{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.cl h4{margin:0 0 4px;font-size:13px}.cl h4 i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.cl .terms{font-size:12px;color:var(--acc)}.cl p{margin:4px 0;font-size:12px;color:var(--mut)}
+.stack{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:6px 0;background:var(--line)}
+.bar{display:flex;align-items:center;gap:6px;font-size:12px;margin:2px 0}.bar i{display:block;height:9px;border-radius:2px}.bar span.l{width:120px;flex:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cm td{text-align:center;font-variant-numeric:tabular-nums}
+svg text{fill:var(--mut);font-size:10px}
+.ex{font-size:12px;border-left:2px solid var(--line);padding-left:8px;margin:4px 0;cursor:pointer}.ex:hover{border-left-color:var(--acc)}
+.ex small{color:var(--mut)}
+.busy{opacity:.5}
+#lc svg,#e1 svg,#e2 svg,#pr svg{max-width:460px}
+</style></head><body>
+<header><h1>Clustering &amp; Classification Lab</h1>
+<div id="tabs"><button data-t="cluster" class="on">Cluster (unsupervised)</button><button data-t="classify">Classify (supervised)</button></div>
+<nav><a href="index.html">← Faceted browser</a><a href="analysis.html">Findings write-up</a></nav></header>
+<div id="app">
+<aside id="ctl">
+ <div class="sec"><h2>1 · Data</h2>
+  <div class="chk"><input type="checkbox" id="incl"><label for="incl">Include name-only mentions (no text)</label></div>
+  <p class="hint" id="poolinfo"></p></div>
+ <div class="sec"><h2>2 · Represent each comment <small>“A huge decision that impacts what you can learn”</small></h2>
+  <label class="f">Features</label><select id="ngram"><option value="1">unigrams (single words)</option><option value="2" selected>unigrams + bigrams</option></select>
+  <label class="f">Weighting</label><select id="weighting"><option value="binary">binary: has the word?</option><option value="count">raw counts (bag of words)</option><option value="tfidf" selected>TF-IDF</option></select>
+  <div class="chk"><input type="checkbox" id="stop" checked><label for="stop">drop stop words (the, and, of…)</label></div>
+  <div class="chk"><input type="checkbox" id="mask" checked><label for="mask">hide the spot’s own name</label></div>
+  <label class="f">Ignore words in fewer than <b id="mdv">2</b> comments</label><input type="range" id="minDf" min="1" max="6" value="2">
+  <div id="clrep"><label class="f">Similarity</label><select id="dist"><option value="cosine">cosine (angle: direction only)</option><option value="euclid">Euclidean (distance: length matters)</option></select>
+  <label class="f">Compress to <b id="dimv">30</b> LSA dimensions</label><input type="range" id="dims" min="5" max="50" step="5" value="30"></div>
+  <p class="hint" id="repinfo"></p></div>
+ <div id="ctl-cluster">
+  <div class="sec"><h2>3 · Cluster</h2>
+   <label class="f">Algorithm</label><select id="algo"><option value="kmeans">Flat: K-means</option><option value="hier">Hierarchical (bottom-up)</option></select>
+   <label class="f">Number of clusters K = <b id="kv">8</b></label><input type="range" id="k" min="2" max="15" value="8">
+   <div id="kmctl"><label class="f">Initial centers</label><select id="init"><option value="plusplus">K-means++ (spread out)</option><option value="random">random points</option></select>
+    <div class="row"><button class="b" id="newstart">New random start</button><button class="b" id="step">Step ▶</button><button class="b" id="runkm">Run to end</button></div>
+    <p class="hint" id="kmstat"></p></div>
+   <div id="hcctl" hidden><label class="f">Linkage (how to compare two clusters)</label><select id="linkage"><option value="single">single: closest pair</option><option value="complete">complete: farthest pair</option><option value="average">average: mean of all pairs</option><option value="ward" selected>Ward: least added variance</option></select></div></div>
+  <div class="sec"><h2>4 · Look at it</h2>
+   <label class="f">Colour the map by</label><select id="colorBy"><option value="cluster">cluster</option><option value="axial1">my axial code</option><option value="src">source</option><option value="type">venue type</option><option value="cuisine">cuisine</option><option value="kind">coding status</option></select>
+   <div class="row"><button class="b p" id="send">Send clusters to the browser</button><button class="b" id="unsend">Clear</button></div>
+   <p class="hint" id="sendinfo">Adds your clusters as a facet in the faceted browser.</p></div>
+ </div>
+ <div id="ctl-classify" hidden>
+  <div class="sec"><h2>3 · Train a classifier <small>logistic regression on the representation above</small></h2>
+   <label class="f">What should it predict?</label><select id="target"></select>
+   <label class="f">Regularisation C = <b id="cval">10</b> <small style="color:var(--mut)">(low = simpler model)</small></label><input type="range" id="C" min="-1" max="2" step="0.25" value="1">
+   <div class="chk"><input type="checkbox" id="bal" checked><label for="bal">balance classes (up-weight rare labels)</label></div>
+   <label class="f">Evaluate with <b id="fv">5</b>-fold cross-validation</label><input type="range" id="folds" min="2" max="10" value="5">
+   <div class="row"><button class="b" id="reshuffle">Reshuffle folds</button></div>
+   <div id="thrbox"><label class="f">Decision threshold = <b id="tv">0.50</b></label><input type="range" id="thr" min="0.05" max="0.95" step="0.05" value="0.5"></div>
+   <div class="row"><button class="b p" id="sendpred">Send this code’s predictions to the browser</button><button class="b" id="unsendpred">Clear</button></div>
+   <p class="hint" id="predinfo">Adds “predicted: &lt;code&gt;” as an automatic facet in the faceted browser.</p>
+   <p class="hint" id="trstat"></p></div>
+ </div>
+</aside>
+<main id="main">
+ <section id="view-cluster">
+  <div class="grid g2">
+   <div class="card"><h3>Map of comments <small id="mapinfo"></small></h3><canvas id="cv" height="430"></canvas><div class="legend" id="legend"></div></div>
+   <div>
+    <div class="card"><h3>How many clusters? <small>the “elbow” and silhouette</small></h3><div id="elbow"></div><p class="hint" id="elbowtxt"></p></div>
+    <div class="card"><h3>Selected comment</h3><div id="sel" class="hint">Click a point on the map.</div></div>
+   </div></div>
+  <div class="card" id="dendro" hidden><h3>Dendrogram <small>each merge joins the two closest clusters; the dashed line is where K cuts the tree</small></h3><div id="dsvg"></div></div>
+  <div class="card"><h3>Do the clusters match my facets? <small>compare an automatic structure with a hand-built one</small></h3>
+   <label class="f" style="display:inline">Compare with&nbsp;</label><select id="facetSel" style="width:auto"><option value="src">Source (thread/blog/app)</option><option value="axial1">Primary axial code</option><option value="type">Venue type</option><option value="cuisine">Cuisine</option></select>
+   <div id="agree" style="margin-top:8px"></div></div>
+  <h3 style="margin:18px 0 8px">What is in each cluster?</h3><div id="clusters" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+ </section>
+ <section id="view-classify" hidden>
+  <div class="card"><h3 id="ctitle">Results</h3><div id="metrics"></div></div>
+  <div class="grid g2"><div class="card"><h3>Precision–recall curve <small>every threshold at once</small></h3><div id="pr"></div></div>
+   <div class="card"><h3>Confusion matrix</h3><div id="conf"></div></div></div>
+  <div class="grid g2"><div class="card"><h3>What did it learn? <small>strongest words</small></h3><div id="cls" style="margin-bottom:6px"></div><div id="feat"></div></div>
+   <div class="card"><h3>Where the model disagrees with my labels <small>out-of-fold predictions</small></h3><div id="dis"></div></div></div>
+  <div class="card"><h3>Try it on a new comment <small>the “predict” step</small></h3>
+   <textarea id="try" rows="2" placeholder="e.g. the matcha latte is goated and super cheap for students"></textarea>
+   <div class="row" id="tryex"></div><div id="tryout" style="margin-top:8px"></div></div>
+  <div class="card" id="labcard"><h3>Teach it: label the comments it is least sure about <small id="labsub"></small></h3><div id="labbody"></div></div>
+  <div class="card"><h3>Learning curve <small>does more labelled data help?</small></h3><div class="row" style="margin:0 0 6px"><button class="b" id="lcbtn">Draw learning curve for this code</button></div><div id="lc"></div></div>
+  <div class="card"><h3>Suggested codes for my uncoded comments <small id="sugsub"></small></h3><div id="sug"></div></div>
+ </section>
+</main></div>
+<div id="tip"></div>
+<script src="js/ml.js"></script><script src="data/comments.js"></script>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const PAL=['#1f6feb','#e07a1f','#2a9d8f','#d62f6b','#7a5af8','#9a9a00','#0b7285','#c2410c','#8b5e34','#00a86b','#b5179e','#4b5563'];
+const AX=['menu highlight','quality','vibe','slang','price conscious','promotion'];
+const ALL=window.COMMENTS;
+const S={incl:false,ngram:2,weighting:'tfidf',stop:true,mask:true,minDf:2,dist:'cosine',dims:30,algo:'kmeans',k:8,init:'plusplus',seed:1,linkage:'ward',colorBy:'cluster',facet:'src',
+  target:'axial:quality',C:10,bal:true,folds:5,thr:.5,foldSeed:1,cls:null,sel:null,tab:'cluster'};
+let UL={};try{UL=JSON.parse(localStorage.getItem('foodlab.userlabels')||'{}')||{}}catch(e){UL={}}
+const saveUL=()=>{try{localStorage.setItem('foodlab.userlabels',JSON.stringify(UL))}catch(e){}};
+let R={}, KM=null, CL=null, MERGES=null, CHARTS={}, PRED={}, pts=[];
+const dbn=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms||120)}};
+function busy(on){$('main').classList.toggle('busy',on)}
+
+/* ---------- 1+2: pool, representation ---------- */
+function buildRep(){
+  const pool=ALL.filter(c=>S.incl||c.kind!=='name-only');
+  const docs=pool.map(c=>ML.tokenize(S.mask?ML.maskNames(c.text,c.spots):c.text,{stop:S.stop,ngram:S.ngram}));
+  const o={minDf:S.minDf,maxDfFrac:.5,weighting:S.weighting};
+  const vc=ML.vectorize(docs,Object.assign({l2:S.dist==='cosine'},o)), vl=ML.vectorize(docs,Object.assign({l2:true},o));
+  const d=Math.min(S.dims,pool.length-1), emb=ML.lsa(vc.rows,vc.F,d,S.dist==='cosine'), p2=ML.pca2(emb.Z,pool.length,emb.d);
+  R={pool,docs,vc,vl,emb,p2,n:pool.length,d:emb.d};
+  $('poolinfo').textContent=pool.length+' comments · '+ALL.length+' in total ('+ALL.filter(c=>c.kind==='name-only').length+' name-only)';
+  $('repinfo').textContent=vc.F+' distinct features per comment'+(S.dist==='euclid'?' · rows NOT length-normalised':'')+'.';
+}
+/* ---------- 3: clustering ---------- */
+const rank=(lab,k)=>{const cnt=new Array(k).fill(0);lab.forEach(l=>cnt[l]++);const ord=[...cnt.keys()].sort((a,b)=>cnt[b]-cnt[a]),m=new Map(ord.map((c,i)=>[c,i]));return Int32Array.from(lab,l=>m.get(l))};
+function runCluster(){
+  const {emb,n,d}=R;
+  if(S.algo==='kmeans'){
+    if(!KM||KM.k!==S.k||KM._key!==S.init+'|'+S.seed+'|'+n){KM=new ML.KMeans(emb.Z,n,d,S.k,{init:S.init,seed:S.seed});KM._key=S.init+'|'+S.seed+'|'+n;KM.fresh=true;KM.run();KM.fresh=false}
+    CL=rank(KM.labels,S.k);
+  }else{
+    MERGES=MERGES&&MERGES._key===S.linkage?MERGES:Object.assign(ML.agglo(emb.Z,n,d,S.linkage),{_key:S.linkage});
+    CL=rank(ML.cutTree(MERGES,n,S.k),S.k);KM=null;
+  }
+}
+function scanK(){
+  const {emb,n,d}=R,ks=[...Array(14)].map((_,i)=>i+2),w=[],s=[];
+  if(S.algo==='hier'){const m=MERGES||ML.agglo(emb.Z,n,d,S.linkage);ks.concat([1]).forEach(k=>{const l=ML.cutTree(m,n,k);if(k>1)s.push([k,ML.silhouette(emb.Z,n,d,l,k)]);w.push([k,ML.wcssOf(emb.Z,n,d,l,k)])});}
+  else{[1].concat(ks).forEach(k=>{const km=ML.kmeansBest(emb.Z,n,d,k,{seed:S.seed,init:S.init},4),l=Array.from(km.labels);w.push([k,km.wcss()]);if(k>1)s.push([k,ML.silhouette(emb.Z,n,d,l,k)])});}
+  w.sort((a,b)=>a[0]-b[0]);CHARTS={w,s};
+}
+function svgChart(el,pts,{ymin,color,mark,ylab,xl}){xl=xl===undefined?'K=':xl;
+  const W=300,H=120,pl=34,pr=8,pt=8,pb=20,xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=ymin!==undefined?ymin:Math.min(...ys),y1=Math.max(...ys);
+  const X=x=>pl+(x-x0)/(x1-x0)*(W-pl-pr),Y=y=>pt+(1-(y-y0)/((y1-y0)||1))*(H-pt-pb);
+  el.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%"><path d="M'+pts.map(p=>X(p[0])+','+Y(p[1])).join('L')+'" fill="none" stroke="'+color+'" stroke-width="2"/>'
+   +pts.map(p=>'<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="'+(p[0]===mark?5:2.5)+'" fill="'+(p[0]===mark?'#e07a1f':color)+'"/>').join('')
+   +'<text x="'+pl+'" y="'+(H-4)+'">'+xl+x0+'</text><text x="'+(W-pr)+'" y="'+(H-4)+'" text-anchor="end">'+xl+x1+'</text><text x="2" y="'+(pt+8)+'">'+y1.toFixed(ymin!==undefined&&y1<2?2:0)+'</text><text x="2" y="'+(H-pb)+'">'+y0.toFixed(y1<2?2:0)+'</text></svg><div class="hint" style="margin-top:-2px">'+ylab+'</div>';
+}
+function drawElbow(){
+  $('elbow').innerHTML='<div id="e1"></div><div id="e2"></div>';
+  svgChart($('e1'),CHARTS.w,{color:'#1f6feb',mark:S.k,ylab:'within-cluster sum of squares (lower = tighter) — look for a bend'});
+  svgChart($('e2'),CHARTS.s,{color:'#2a9d8f',mark:S.k,ymin:Math.min(0,...CHARTS.s.map(p=>p[1])),ylab:'mean silhouette (higher = better separated; ≥0.5 would be strong)'});
+  const best=CHARTS.s.reduce((a,b)=>b[1]>a[1]?b:a),cur=CHARTS.s.find(p=>p[0]===S.k);
+  $('elbowtxt').innerHTML='Silhouette at K='+S.k+': <b>'+(cur?cur[1].toFixed(3):'–')+'</b>; highest at K='+best[0]+' ('+best[1].toFixed(3)+'). '+(best[1]<.25?'<b>Every value is low: these comments do not form well-separated groups.</b>':'');
+}
+/* ---------- colouring helpers ---------- */
+function facetVal(c,key){
+  if(key==='axial1')return c.kind==='axial-coded'?c.axial[0]:null;
+  if(key==='src')return c.src; if(key==='type')return c.type; if(key==='cuisine')return c.cuisine; if(key==='kind')return c.kind; return null;
+}
+function colorModel(){
+  const key=S.colorBy;
+  if(key==='cluster'){return {val:i=>CL[i],name:v=>'cluster '+v,order:[...Array(S.k).keys()],other:null}}
+  const cnt=new Map();R.pool.forEach(c=>{const v=facetVal(c,key);if(v!=null)cnt.set(v,(cnt.get(v)||0)+1)});
+  const order=[...cnt.keys()].sort((a,b)=>cnt.get(b)-cnt.get(a)).slice(0,11);
+  return {val:i=>{const v=facetVal(R.pool[i],key);return order.includes(v)?v:(v==null?'∅':'other')},name:v=>v,order:order.concat(['other','∅'].filter(x=>true)),other:true};
+}
+const colOf=(cm,v)=>{const i=cm.order.indexOf(v);return i>=0&&i<PAL.length&&v!=='other'&&v!=='∅'?PAL[i]:'#b4bcc8'};
+/* ---------- map canvas ---------- */
+function drawMap(){
+  const cv=$('cv'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=430;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+  const {P}=R.p2,n=R.n;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let i=0;i<n;i++){x0=Math.min(x0,P[2*i]);x1=Math.max(x1,P[2*i]);y0=Math.min(y0,P[2*i+1]);y1=Math.max(y1,P[2*i+1])}
+  const m=26,X=x=>m+(x-x0)/(x1-x0)*(W-2*m),Y=y=>H-m-(y-y0)/(y1-y0)*(H-2*m);
+  const cm=colorModel();pts=[];
+  const unassigned=KM&&S.algo==='kmeans'&&KM.labels[0]<0;
+  for(let i=0;i<n;i++){const x=X(P[2*i]),y=Y(P[2*i+1]);pts.push([x,y,i]);
+    g.beginPath();g.arc(x,y,S.sel===i?7:4.2,0,7);g.fillStyle=unassigned?'#b4bcc8':colOf(cm,cm.val(i));g.globalAlpha=.85;g.fill();g.globalAlpha=1;if(S.sel===i){g.lineWidth=2.5;g.strokeStyle=getComputedStyle(document.body).color;g.stroke()}}
+  if(KM&&S.algo==='kmeans'){ // centroids as triangles (the slide's picture)
+    for(let c=0;c<S.k;c++){const z=Array.from(KM.C.slice(c*R.d,(c+1)*R.d)),[px,py]=R.p2.project(z),x=X(px),y=Y(py);
+      g.beginPath();g.moveTo(x,y-9);g.lineTo(x+8,y+6);g.lineTo(x-8,y+6);g.closePath();g.fillStyle=unassigned?PAL[c%12]:PAL[(KM.labels&&rankMap(c))%12];g.fill();g.lineWidth=1.5;g.strokeStyle='#fff';g.stroke();}
+  }
+  $('mapinfo').textContent='PCA of the '+R.d+'-d LSA space · explains '+Math.round(100*(R.p2.explained[0]+R.p2.explained[1]))+'% of variance — the map is a lossy picture';
+  const lg=$('legend');lg.innerHTML=cm.order.filter(v=>v!=='∅'||cm.other).map(v=>'<span><i style="background:'+colOf(cm,v)+'"></i>'+esc(cm.name(v))+'</span>').join('');
+}
+function rankMap(c){ // colour of a K-means centroid = rank of its cluster (so triangle matches its points)
+  const cnt=new Array(S.k).fill(0);KM.labels.forEach(l=>{if(l>=0)cnt[l]++});const ord=[...cnt.keys()].sort((a,b)=>cnt[b]-cnt[a]);return ord.indexOf(c)}
+function kmStatus(){
+  if(S.algo!=='kmeans'||!KM)return;
+  $('kmstat').innerHTML=KM.labels[0]<0?'Start: '+S.k+' centers placed ('+(S.init==='plusplus'?'K-means++':'random')+'). Press <b>Step</b>.':'Iteration '+KM.iter+' · '+(KM.phase==='update'?'points assigned to nearest center':'centers moved to cluster means')+' · moved: '+KM.moved+' · WCSS <b>'+KM.wcss().toFixed(2)+'</b>'+(KM.moved===0?' · <b>converged</b>':'');
+}
+/* ---------- dendrogram ---------- */
+function drawDendro(){
+  const box=$('dendro');box.hidden=S.algo!=='hier';if(S.algo!=='hier')return;
+  const n=R.n,M=MERGES,root=2*n-2,left=new Map(),right=new Map();M.forEach((m,i)=>{left.set(n+i,m.a);right.set(n+i,m.b)});
+  const order=[],st=[root];while(st.length){const x=st.pop();if(x<n)order.push(x);else{st.push(right.get(x));st.push(left.get(x))}}
+  const pos=new Map(order.map((l,i)=>[l,i])),W=1000,H=260,pl=34,hmax=M[M.length-1].h,X=i=>pl+i/(n-1)*(W-pl-6),Y=h=>H-16-h/hmax*(H-26);
+  const xs=new Map(),hs=new Map();order.forEach(l=>{xs.set(l,X(pos.get(l)));hs.set(l,0)});
+  const thr=S.k>1?(M[n-S.k-1].h+M[n-S.k].h)/2:hmax*1.02, rep=new Map();order.forEach(l=>rep.set(l,l));
+  let paths='';
+  M.forEach((m,i)=>{const id=n+i,xa=xs.get(m.a),xb=xs.get(m.b);xs.set(id,(xa+xb)/2);hs.set(id,m.h);rep.set(id,rep.get(m.a));
+    const col=m.h<=thr?PAL[CL[rep.get(id)]%12]:'#8b95a5';
+    paths+='<path d="M'+xa+','+Y(hs.get(m.a))+'V'+Y(m.h)+'H'+xb+'V'+Y(hs.get(m.b))+'" fill="none" stroke="'+col+'" stroke-width="1.3"/>'});
+  $('dsvg').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%">'+paths+'<line x1="'+pl+'" x2="'+W+'" y1="'+Y(thr)+'" y2="'+Y(thr)+'" stroke="#e07a1f" stroke-dasharray="5 4"/><text x="2" y="'+(Y(thr)+3)+'">cut</text><text x="2" y="12">'+hmax.toFixed(2)+'</text><text x="'+(W/2)+'" y="'+(H-2)+'" text-anchor="middle">'+n+' comments (leaves)</text></svg>'
+   +'<p class="hint">'+({single:'Single linkage chains: one long pale “staircase” and tiny outlier clusters is the typical signature.',complete:'Complete linkage prefers compact, similar-sized clusters.',average:'Average linkage sits between the two.',ward:'Ward merges to keep clusters tight; it tends to give balanced trees.'})[S.linkage]+'</p>';
+}
+/* ---------- cluster cards + agreement ---------- */
+function topTerms(members,k=6){
+  const F=R.vc.F,sum=new Float64Array(F),all=R.__all||(R.__all=(()=>{const a=new Float64Array(F);R.vc.rows.forEach(r=>r.idx.forEach((j,t)=>a[j]+=r.val[t]/R.n));return a})());
+  members.forEach(i=>{const r=R.vc.rows[i];r.idx.forEach((j,t)=>sum[j]+=r.val[t]/members.length)});
+  return [...Array(F).keys()].map(j=>[j,sum[j]-all[j]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,k).map(x=>R.vc.terms[x[0]]);
+}
+function drawClusters(){
+  const {n,d,emb}=R,groups=[...Array(S.k)].map(()=>[]);for(let i=0;i<n;i++)groups[CL[i]].push(i);
+  const facet=S.colorBy==='cluster'?S.facet:S.colorBy;const key=facet==='kind'?'kind':facet;
+  const tot=new Map();R.pool.forEach(c=>{const v=facetVal(c,key);if(v!=null)tot.set(v,(tot.get(v)||0)+1)});
+  const topv=[...tot.keys()].sort((a,b)=>tot.get(b)-tot.get(a)).slice(0,8),cm={order:topv};
+  R.names=[];
+  $('clusters').innerHTML=groups.map((g,c)=>{
+    const tt=topTerms(g),name=tt.slice(0,3).join(' · ');R.names[c]=name;
+    const mu=new Float64Array(d);g.forEach(i=>{for(let j=0;j<d;j++)mu[j]+=emb.Z[i*d+j]/g.length});
+    const near=g.map(i=>{let s=0;for(let j=0;j<d;j++)s+=(emb.Z[i*d+j]-mu[j])**2;return [s,i]}).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]);
+    const cnt=new Map();g.forEach(i=>{const v=facetVal(R.pool[i],key);if(v!=null)cnt.set(v,(cnt.get(v)||0)+1)});const known=[...cnt.values()].reduce((a,b)=>a+b,0);
+    const bars=topv.filter(v=>cnt.get(v)).map(v=>'<i title="'+esc(v)+': '+cnt.get(v)+'" style="width:'+(100*cnt.get(v)/Math.max(known,1))+'%;background:'+PAL[topv.indexOf(v)%12]+'"></i>').join('');
+    const top3=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([v,k])=>esc(v)+' '+k).join(' · ');
+    return '<div class="cl"><h4><i style="background:'+PAL[c%12]+'"></i>Cluster '+(c+1)+' · '+g.length+' comments</h4><div class="terms">'+esc(tt.join(', '))+'</div>'
+     +'<div class="stack">'+bars+'</div><p>'+(top3||'(no facet values)')+'</p>'
+     +near.map(i=>'<div class="ex" data-i="'+i+'">“'+esc(R.pool[i].text.slice(0,130))+(R.pool[i].text.length>130?'…':'')+'”<br><small>'+esc(R.pool[i].spots[0])+'</small></div>').join('')+'</div>'}).join('');
+  document.querySelectorAll('.ex').forEach(e=>e.onclick=()=>select(+e.dataset.i));
+}
+function drawAgree(){
+  const key=S.facet,idx=[],lab=[],val=[];R.pool.forEach((c,i)=>{const v=facetVal(c,key);if(v!=null){idx.push(i);lab.push(CL[i]);val.push(v)}});
+  const v=ML.nmi(lab,val),ch=ML.nmiChance(lab,val,100,3),cnt=new Map();val.forEach(x=>cnt.set(x,(cnt.get(x)||0)+1));
+  const cols=[...cnt.keys()].sort((a,b)=>cnt.get(b)-cnt.get(a)).slice(0,7),T=[...Array(S.k)].map(()=>new Map());idx.forEach((i,t)=>T[CL[i]].set(val[t],(T[CL[i]].get(val[t])||0)+1));
+  const mx=Math.max(1,...T.map(m=>Math.max(0,...cols.map(c=>m.get(c)||0))));
+  const verdict=v>ch.p95*1.5?'clearly above chance':v>ch.p95?'above chance':'indistinguishable from chance';
+  $('agree').innerHTML='<div class="stat"><b>'+v.toFixed(2)+'</b><span>NMI with this facet (0 = unrelated, 1 = identical)</span></div><div class="stat"><b>'+ch.mean.toFixed(2)+'</b><span>NMI if labels were shuffled (95th pct '+ch.p95.toFixed(2)+')</span></div><div class="stat"><b style="font-size:15px">'+verdict+'</b><span>'+idx.length+' comments have this facet</span></div>'
+   +'<table class="cm"><tr><th></th>'+cols.map(c=>'<th>'+esc(c.length>16?c.slice(0,15)+'…':c)+'</th>').join('')+'</tr>'
+   +T.map((m,c)=>'<tr><th style="text-align:left"><i style="display:inline-block;width:9px;height:9px;border-radius:50%;background:'+PAL[c%12]+'"></i> '+(c+1)+'</th>'+cols.map(x=>{const q=m.get(x)||0;return '<td style="background:rgba(31,111,235,'+(q/mx*.55).toFixed(2)+')">'+(q||'')+'</td>'}).join('')+'</tr>').join('')+'</table>';
+}
+function select(i){
+  S.sel=i;const c=R.pool[i];
+  $('sel').innerHTML='<div style="font-size:13px">“'+esc(c.text)+'”</div><p class="hint">'+esc(c.spots.join(', '))+' · '+esc(c.src)+'</p>'+(c.axial.length?'<div>my codes: '+c.axial.map(a=>'<span class="pill">'+esc(a)+'</span>').join('')+'</div>':'<div class="hint">no axial code ('+esc(c.kind)+')</div>')+(CL?'<div class="hint">cluster '+(CL[i]+1)+'</div>':'');
+  if(S.tab==='cluster')drawMap();
+}
+function refreshCluster(full){
+  runCluster();if(full||!CHARTS.w)scanK();
+  drawMap();drawDendro();drawClusters();drawAgree();drawElbow();kmStatus();
+  $('hcctl').hidden=S.algo!=='hier';$('kmctl').hidden=S.algo!=='kmeans';
+}
+/* ---------- classification ---------- */
+function targets(){
+  const t=AX.map(a=>({id:'axial:'+a,label:'axial code: '+a,binary:true,code:a}));
+  t.push({id:'src',label:'source (which thread / blog / app) — 8-way',binary:false});return t;
+}
+/* training examples for one code: all my coded comments + any uncoded comment I labelled in the "Teach it" card */
+function trainSet(a){const out=[],UC=UL[a]||{};R.pool.forEach((c,i)=>{if(c.kind==='axial-coded')out.push({i,y:c.axial.includes(a)?1:0});else if(UC[c.id]!==undefined)out.push({i,y:UC[c.id],user:true})});return out}
+function trainAll(){
+  const {pool,vl}=R,F=vl.F,res={};
+  const coded=pool.map((c,i)=>i).filter(i=>pool[i].kind==='axial-coded'),O={C:Math.pow(10,S.C),balanced:S.bal};
+  function binary(idxs,y,fold){
+    const p=new Array(idxs.length);
+    for(let k=0;k<S.folds;k++){const tr=[],te=[];idxs.forEach((_,t)=>(fold[t]===k?te:tr).push(t));
+      if(!tr.some(t=>y[t])||!te.length){te.forEach(t=>p[t]=0);continue}
+      const m=ML.trainLR(tr.map(t=>vl.rows[idxs[t]]),tr.map(t=>y[t]),F,O);te.forEach(t=>p[t]=m.predict(vl.rows[idxs[t]]));}
+    const full=ML.trainLR(idxs.map(t=>vl.rows[t]),y,F,O);return {p,y,full,idxs};
+  }
+  AX.forEach(a=>{const ids=trainSet(a),idxs=ids.map(x=>x.i),y=ids.map(x=>x.y),fold=ML.kfold(idxs.length,S.folds,S.foldSeed);res['axial:'+a]=binary(idxs,y,fold);res['axial:'+a].nUser=ids.filter(x=>x.user).length});
+  const all=pool.map((_,i)=>i),f2=ML.kfold(all.length,S.folds,S.foldSeed),cls=[...new Set(pool.map(c=>c.src))].sort((a,b)=>pool.filter(c=>c.src===b).length-pool.filter(c=>c.src===a).length);
+  const P=all.map(()=>new Array(cls.length).fill(0)),full=[];
+  cls.forEach((cn,ci)=>{const y=all.map(i=>pool[i].src===cn?1:0);const r=binary(all,y,f2);r.p.forEach((v,t)=>P[t][ci]=v);full.push(r.full)});
+  res.src={P,cls,full,idxs:all,truth:all.map(i=>cls.indexOf(pool[i].src))};
+  PRED=res;
+}
+function drawClassify(){
+  const T=targets().find(t=>t.id===S.target),{pool,vl}=R,r=PRED[S.target];$('thrbox').hidden=!T.binary;
+  $('ctitle').textContent='Results: '+T.label+' ('+S.folds+'-fold cross-validation, '+(T.binary?r.y.length+' labelled comments':r.idxs.length+' comments')+')';
+  if(T.binary){
+    const m=ML.prf(r.y,r.p,S.thr),ap=ML.avgPrecision(r.y,r.p),pos=r.y.reduce((a,b)=>a+b,0),prev=pos/r.y.length,base=ML.prf(r.y,r.y.map(()=>1),.5);
+    $('metrics').innerHTML=['precision','recall','f1'].map(k=>'<div class="stat"><b>'+m[k].toFixed(2)+'</b><span>'+({precision:'precision',recall:'recall',f1:'F1'})[k]+'</span></div>').join('')
+     +'<div class="stat"><b>'+ap.toFixed(2)+'</b><span>average precision (chance = '+prev.toFixed(2)+')</span></div><div class="stat"><b style="color:var(--mut)">'+base.f1.toFixed(2)+'</b><span>F1 of “always say yes”</span></div>'
+     +'<p class="hint">'+(m.f1<=base.f1+.02?'<b>At this threshold the model is no better than labelling everything positive</b> — but average precision '+(ap>prev*1.3?'shows it still ranks real positives higher.':'is also near chance: the words do not carry this label.'):'Beats the “always yes” baseline at this threshold.')+' Positives: '+pos+' of '+r.y.length+'.</p>';
+    // PR curve
+    const o=r.y.map((t,i)=>[r.p[i],t]).sort((a,b)=>b[0]-a[0]);let tp=0;const cv=[];o.forEach(([p,t],i)=>{if(t)tp++;cv.push([tp/pos,tp/(i+1),p])});
+    const W=300,H=190,pl=30,X=x=>pl+x*(W-pl-8),Y=y=>8+(1-y)*(H-28),cur=cv.reduce((a,b)=>Math.abs(b[2]-S.thr)<Math.abs(a[2]-S.thr)?b:a);
+    $('pr').innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%"><line x1="'+pl+'" x2="'+(W-8)+'" y1="'+Y(prev)+'" y2="'+Y(prev)+'" stroke="#9aa4b2" stroke-dasharray="4 3"/><path d="M'+cv.map(p=>X(p[0])+','+Y(p[1])).join('L')+'" fill="none" stroke="#1f6feb" stroke-width="2"/><circle cx="'+X(cur[0])+'" cy="'+Y(cur[1])+'" r="5" fill="#e07a1f"/><text x="'+(W/2)+'" y="'+(H-4)+'" text-anchor="middle">recall →</text><text x="2" y="14">precision</text><text x="'+(W-10)+'" y="'+(Y(prev)-3)+'" text-anchor="end">chance</text></svg><p class="hint">Orange dot = your current threshold. Slide it left/right to trade precision for recall.</p>';
+    $('conf').innerHTML='<table class="cm" style="width:auto"><tr><th></th><th>model: no</th><th>model: yes</th></tr><tr><th>you: no</th><td style="background:rgba(21,127,59,.18)">'+m.tn+'</td><td style="background:rgba(194,51,43,.18)">'+m.fp+'</td></tr><tr><th>you: yes</th><td style="background:rgba(194,51,43,.18)">'+m.fn+'</td><td style="background:rgba(21,127,59,.18)">'+m.tp+'</td></tr></table><p class="hint">Accuracy '+(m.accuracy*100).toFixed(0)+'% — but for a rare label, accuracy is misleading (always “no” scores '+((1-prev)*100).toFixed(0)+'%).</p>';
+    $('cls').innerHTML='';drawFeat(r.full,vl,'');
+    const dis=r.idxs.map((ix,t)=>({t,ix,p:r.p[t],y:r.y[t]})),fp=dis.filter(d=>!d.y&&d.p>=S.thr).sort((a,b)=>b.p-a.p).slice(0,5),fn=dis.filter(d=>d.y&&d.p<S.thr).sort((a,b)=>a.p-b.p).slice(0,5);
+    const L=(a,title,hint)=>'<b style="font-size:12px">'+title+'</b> <span class="hint">'+hint+'</span>'+(a.map(d=>'<div class="ex" data-i="'+d.ix+'">“'+esc(pool[d.ix].text.slice(0,140))+'”<br><small>model '+d.p.toFixed(2)+' · my codes: '+(pool[d.ix].axial.join(', ')||'none')+'</small></div>').join('')||'<div class="hint">none at this threshold</div>');
+    $('dis').innerHTML=L(fp,'Model says yes, I said no','— forgot a label? or a fuzzy boundary')+'<div style="height:8px"></div>'+L(fn,'I said yes, model says no','— idiosyncratic use of the code?');
+  }else{
+    const {P,cls,truth}=r,pred=P.map(p=>p.indexOf(Math.max(...p))),acc=pred.filter((p,i)=>p===truth[i]).length/pred.length,cnt=cls.map((_,c)=>truth.filter(t=>t===c).length),maj=Math.max(...cnt)/truth.length;
+    const f1s=cls.map((_,c)=>{const m=ML.prf(truth.map(t=>t===c?1:0),pred.map(p=>p===c?1:0),.5);return m.f1}),mf=f1s.reduce((a,b)=>a+b,0)/f1s.length;
+    $('metrics').innerHTML='<div class="stat"><b>'+(acc*100).toFixed(0)+'%</b><span>accuracy</span></div><div class="stat"><b style="color:var(--mut)">'+(maj*100).toFixed(0)+'%</b><span>always guess biggest source</span></div><div class="stat"><b>'+mf.toFixed(2)+'</b><span>macro-F1</span></div><p class="hint">Source is easy to predict from style alone — the same signal that made the unsupervised clusters line up with source.</p>';
+    $('pr').innerHTML='<table><tr><th>source</th><th class="n">n</th><th class="n">F1</th></tr>'+cls.map((c,i)=>'<tr><td>'+esc(c)+'</td><td class="n">'+cnt[i]+'</td><td class="n">'+f1s[i].toFixed(2)+'</td></tr>').join('')+'</table>';
+    const cm=cls.map(()=>cls.map(()=>0));pred.forEach((p,i)=>cm[truth[i]][p]++);const mx=Math.max(...cm.flat().filter((_,i)=>true));
+    $('conf').innerHTML='<table class="cm"><tr><th>true ↓ / predicted →</th>'+cls.map((c,i)=>'<th>'+(i+1)+'</th>').join('')+'</tr>'+cm.map((row,i)=>'<tr><th style="text-align:left">'+(i+1)+' '+esc(cls[i].replace('Reddit: ','r/').slice(0,26))+'</th>'+row.map((v,j)=>'<td style="background:rgba('+(i===j?'21,127,59':'194,51,43')+','+(v/mx*.5).toFixed(2)+')">'+(v||'')+'</td>').join('')+'</tr>').join('')+'</table>';
+    $('cls').innerHTML='<select id="clsSel">'+cls.map((c,i)=>'<option value="'+i+'"'+(S.cls===i?' selected':'')+'>'+esc(c)+'</option>').join('')+'</select>';
+    $('clsSel').onchange=e=>{S.cls=+e.target.value;drawFeat(r.full[S.cls],vl,'')};drawFeat(r.full[S.cls||0],vl,'');
+    $('dis').innerHTML='<div class="hint">Disagreement lists are shown for axial-code targets.</div>';
+  }
+  document.querySelectorAll('#dis .ex').forEach(e=>e.onclick=()=>{S.sel=+e.dataset.i;alert('“'+R.pool[S.sel].text+'”\n\n'+R.pool[S.sel].spots.join(', '))});
+}
+function drawFeat(model,vl,_){
+  const terms=vl.terms,idx=[...terms.keys()].sort((a,b)=>model.w[b]-model.w[a]),pos=idx.slice(0,10),neg=idx.slice(-6).reverse(),mx=Math.max(...pos.map(i=>Math.abs(model.w[i])),...neg.map(i=>Math.abs(model.w[i])),1e-9);
+  const row=(i,c)=>'<div class="bar"><span class="l">'+esc(terms[i])+'</span><i style="width:'+Math.max(2,Math.abs(model.w[i])/mx*120)+'px;background:'+c+'"></i><span>'+model.w[i].toFixed(2)+'</span></div>';
+  $('feat').innerHTML='<div class="hint">pushes toward the label</div>'+pos.map(i=>row(i,'#157f3b')).join('')+'<div class="hint" style="margin-top:6px">pushes away</div>'+neg.map(i=>row(i,'#c2332b')).join('');
+}
+function tryIt(){
+  const txt=$('try').value.trim();if(!txt){$('tryout').innerHTML='<span class="hint">Type or click an example above. Each of the six code models answers independently (a comment can have several).</span>';return}
+  const toks=ML.tokenize(txt,{stop:S.stop,ngram:S.ngram}),row=R.vl.transform(toks);
+  const out=AX.map(a=>{const m=PRED['axial:'+a].full,p=m.predict(row);let ev=[];row.idx.forEach((j,k)=>ev.push([R.vl.terms[j],m.w[j]*row.val[k]]));ev.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));return {a,p,ev:ev.slice(0,3)}});
+  $('tryout').innerHTML=out.map(o=>'<div class="bar"><span class="l" style="width:110px">'+o.a+'</span><i style="width:'+Math.round(o.p*200)+'px;background:'+(o.p>=S.thr?'#1f6feb':'#b4bcc8')+'"></i><span>'+o.p.toFixed(2)+'</span><span class="hint">'+o.ev.map(e=>esc(e[0])+(e[1]>0?' ↑':' ↓')).join(', ')+'</span></div>').join('')
+   +'<p class="hint">'+(row.idx.length?'':'<b>None of these words were in the vocabulary — nothing to go on.</b> ')+'Words the model has never seen are ignored; it knows only the '+R.vl.F+' features of this collection.</p>';
+}
+/* ---------- interactive: teach the model (active learning) ---------- */
+const skipped=new Set();
+function drawTeach(){
+  const T=targets().find(t=>t.id===S.target),box=$('labbody');
+  if(!T.binary){$('labsub').textContent='';box.innerHTML='<p class="hint">Pick one of the axial-code targets (left) to label comments for it.</p>';return}
+  const a=T.code,{pool}=R,m=PRED['axial:'+a].full,UC=UL[a]||{};
+  const cand=pool.map((c,i)=>i).filter(i=>pool[i].kind==='uncoded-substantive'&&UC[pool[i].id]===undefined&&!skipped.has(pool[i].id)).map(i=>({i,p:m.predict(R.vl.rows[i])})).sort((x,y)=>Math.abs(x.p-.5)-Math.abs(y.p-.5));
+  const mine=Object.keys(UC).filter(k=>k!=='_order').length,pr=S.prev&&S.prev.code===a?S.prev:null,cur=metricNow(a);
+  $('labsub').textContent=mine+' labelled by you for “'+a+'” · '+cand.length+' left';
+  let h='';
+  if(cand.length){const c=pool[cand[0].i],p=cand[0].p,row=R.vl.rows[cand[0].i],ev=[];row.idx.forEach((j,k)=>ev.push([R.vl.terms[j],m.w[j]*row.val[k]]));ev.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
+    h+='<div style="font-size:14px;margin-bottom:6px">“'+esc(c.text)+'”</div><div class="hint">'+esc(c.spots.join(', '))+' · '+esc(c.src)+(c.initial?' · my open code: '+esc(c.initial):'')+'</div>'
+     +'<div class="bar" style="margin:8px 0"><span class="l" style="width:130px">model: '+esc(a)+'?</span><i style="width:'+Math.round(p*200)+'px;background:#1f6feb"></i><span>'+p.toFixed(2)+'</span><span class="hint">'+ev.slice(0,3).map(e=>esc(e[0])+(e[1]>0?' ↑':' ↓')).join(', ')+'</span></div>'
+     +'<div class="row"><button class="b p" data-ans="1">Yes — this is “'+esc(a)+'”</button><button class="b" data-ans="0">No</button><button class="b" data-ans="s">Skip</button></div>';
+  }else h+='<p class="hint">No uncoded comments left to label for this code.</p>';
+  if(mine)h+='<p class="hint" style="margin-top:10px">'+(pr?'Before your last label → now: average precision <b>'+pr.ap.toFixed(2)+' → '+cur.ap.toFixed(2)+'</b>, F1 <b>'+pr.f1.toFixed(2)+' → '+cur.f1.toFixed(2)+'</b> (cross-validated, '+pr.n+' → '+cur.n+' examples). ':'')+'<button class="b" id="undo">Undo last</button> <button class="b" id="clearul">Clear my labels for this code</button></p>';
+  box.innerHTML=h;
+  box.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{const id=pool[cand[0].i].id,v=b.dataset.ans;if(v==='s'){skipped.add(id);drawTeach();return}
+    S.prev=Object.assign({code:a},metricNow(a));(UL[a]=UL[a]||{})[id]=+v;UL[a]._order=(UL[a]._order||[]).concat([id]);saveUL();refreshClassify()});
+  const u=$('undo');if(u)u.onclick=()=>{const o=UL[a]._order||[],id=o.pop();if(id!==undefined)delete UL[a][id];UL[a]._order=o;S.prev=null;saveUL();refreshClassify()};
+  const cl=$('clearul');if(cl)cl.onclick=()=>{delete UL[a];S.prev=null;saveUL();refreshClassify()};
+}
+function metricNow(a){const r=PRED['axial:'+a],m=ML.prf(r.y,r.p,S.thr);return {ap:ML.avgPrecision(r.y,r.p),f1:m.f1,n:r.y.length}}
+function learningCurve(){
+  const T=targets().find(t=>t.id===S.target);if(!T.binary){$('lc').innerHTML='<p class="hint">Choose an axial-code target first.</p>';return}
+  busy(true);setTimeout(()=>{
+    const ids=trainSet(T.code),idxs=ids.map(x=>x.i),y=ids.map(x=>x.y),n=idxs.length,K=5,F=R.vl.F,O={C:Math.pow(10,S.C),balanced:S.bal},pts=[];
+    for(const frac of [.15,.3,.5,.75,1]){let aps=[],used=0;
+      for(let rep=0;rep<3;rep++){const fold=ML.kfold(n,K,100+rep),p=new Array(n).fill(0);
+        for(let k=0;k<K;k++){const tr=[],te=[];idxs.forEach((_,t)=>(fold[t]===k?te:tr).push(t));
+          const sub=ML.shuffle(tr.slice(),ML.rng(rep*31+k)).slice(0,Math.max(4,Math.round(frac*tr.length)));used=sub.length;
+          if(!sub.some(t=>y[t])||sub.every(t=>y[t])){te.forEach(t=>p[t]=y.reduce((a,b)=>a+b,0)/n);continue}
+          const m=ML.trainLR(sub.map(t=>R.vl.rows[idxs[t]]),sub.map(t=>y[t]),F,O);te.forEach(t=>p[t]=m.predict(R.vl.rows[idxs[t]]))}
+        aps.push(ML.avgPrecision(y,p))}
+      pts.push([used,aps.reduce((a,b)=>a+b,0)/aps.length])}
+    const prev=y.reduce((a,b)=>a+b,0)/n;
+    svgChart($('lc'),pts,{color:'#1f6feb',ymin:0,mark:-1,ylab:'average precision vs. number of training examples (dashed idea: chance = '+prev.toFixed(2)+'). A curve still climbing at the right edge means more labels would help; a flat one means the words do not carry this label.',xl:'n='});
+    busy(false)},20);
+}
+function drawSuggest(){
+  const {pool}=R,unc=pool.map((c,i)=>i).filter(i=>pool[i].kind==='uncoded-substantive');
+  let none=0;const rows=unc.map(i=>{const row=R.vl.rows[i],hit=AX.map(a=>[a,PRED['axial:'+a].full.predict(row)]).filter(x=>x[1]>=S.thr);if(!hit.length)none++;return '<tr><td>“'+esc(pool[i].text.slice(0,150))+'”<br><small class="hint">'+esc(pool[i].initial||'')+'</small></td><td>'+(hit.map(h=>'<span class="pill">'+h[0]+' '+h[1].toFixed(2)+'</span>').join('')||'<span class="pill w">no code fits</span>')+'</td></tr>'}).join('');
+  $('sugsub').textContent=unc.length+' comments I coded at the open/focused level but never gave an axial code';
+  $('sug').innerHTML='<p class="hint"><b>'+none+' of '+unc.length+'</b> get no code at the current threshold: candidates for a gap in the code book (occasion, location, recommendation…). Models here are trained on all coded comments, so these are genuine predictions.</p><table>'+rows+'</table>';
+}
+function refreshClassify(){busy(true);setTimeout(()=>{trainAll();drawClassify();tryIt();drawTeach();drawSuggest();busy(false);$('trstat').textContent='Trained '+AX.length+' axial-code models + a source model on '+R.vl.F+' features.'},10)}
+/* ---------- wiring ---------- */
+function recomputeRep(){busy(true);setTimeout(()=>{buildRep();KM=null;MERGES=null;CHARTS={};S.sel=null;$('sel').innerHTML='Click a point on the map.';if(S.tab==='cluster')refreshCluster(true);else refreshClassify();busy(false)},10)}
+const rep=dbn(recomputeRep,150);
+[['incl','change','checked'],['stop','change','checked'],['mask','change','checked']].forEach(([id,ev,p])=>$(id).addEventListener(ev,e=>{S[id]=e.target[p];rep()}));
+[['ngram',1],['weighting'],['dist'],].forEach(([id,num])=>$(id).addEventListener('change',e=>{S[id]=num?+e.target.value:e.target.value;rep()}));
+$('minDf').oninput=e=>{S.minDf=+e.target.value;$('mdv').textContent=S.minDf;rep()};
+$('dims').oninput=e=>{S.dims=+e.target.value;$('dimv').textContent=S.dims;rep()};
+$('algo').onchange=e=>{S.algo=e.target.value;CHARTS={};refreshCluster(true)};
+$('k').oninput=e=>{S.k=+e.target.value;$('kv').textContent=S.k;refreshCluster(false)};
+$('init').onchange=e=>{S.init=e.target.value;KM=null;CHARTS={};refreshCluster(true)};
+$('linkage').onchange=e=>{S.linkage=e.target.value;MERGES=null;CHARTS={};refreshCluster(true)};
+$('newstart').onclick=()=>{S.seed++;KM=new ML.KMeans(R.emb.Z,R.n,R.d,S.k,{init:S.init,seed:S.seed});KM._key=S.init+'|'+S.seed+'|'+R.n;if(S.algo==='kmeans'){CL=rank(KM.labels,S.k);S.k&&refreshKmDraw()}};
+function refreshKmDraw(){drawMap();drawClusters();drawAgree();kmStatus()}
+$('step').onclick=()=>{if(S.algo!=='kmeans'){$('algo').value='kmeans';S.algo='kmeans';refreshCluster(true);return}if(!KM||KM.k!==S.k)runCluster();KM.step();if(KM.labels[0]>=0){CL=rank(KM.labels,S.k)}refreshKmDraw()};
+$('runkm').onclick=()=>{if(S.algo!=='kmeans')return;KM.run();CL=rank(KM.labels,S.k);refreshKmDraw()};
+$('colorBy').onchange=e=>{S.colorBy=e.target.value;drawMap();drawClusters()};
+$('facetSel').onchange=e=>{S.facet=e.target.value;drawAgree();if(S.colorBy==='cluster')drawClusters()};
+$('send').onclick=()=>{try{const labels={};R.pool.forEach((c,i)=>{labels[c.id]='C'+(CL[i]+1)+' · '+(R.names[CL[i]]||'')});localStorage.setItem('foodlab.clusters',JSON.stringify({desc:(S.algo==='kmeans'?'K-means':'Hierarchical/'+S.linkage)+' K='+S.k+' · '+S.weighting+(S.ngram===2?' uni+bigrams':' unigrams'),labels}));$('sendinfo').innerHTML='Saved. Open the <a href="index.html">faceted browser</a>: look for “Lab clusters”.'}catch(e){$('sendinfo').textContent='Could not save (browser storage blocked).'}};
+$('unsend').onclick=()=>{try{localStorage.removeItem('foodlab.clusters');$('sendinfo').textContent='Cleared.'}catch(e){}};
+$('sendpred').onclick=()=>{const T=targets().find(t=>t.id===S.target);if(!T.binary){$('predinfo').textContent='Choose an axial-code target first.';return}
+  try{const r=PRED[S.target],labels={},byI=new Map(r.idxs.map((ix,t)=>[ix,r.p[t]]));
+    R.pool.forEach((c,i)=>{const p=byI.has(i)?byI.get(i):r.full.predict(R.vl.rows[i]);if(p>=S.thr)labels[c.id]=T.code});
+    localStorage.setItem('foodlab.preds',JSON.stringify({desc:'“'+T.code+'” (threshold '+S.thr.toFixed(2)+')',labels}));$('predinfo').innerHTML='Saved '+Object.keys(labels).length+' comments. Open the <a href="index.html">faceted browser</a>: look for “Lab prediction”.'}catch(e){$('predinfo').textContent='Could not save (browser storage blocked).'}};
+$('unsendpred').onclick=()=>{try{localStorage.removeItem('foodlab.preds');$('predinfo').textContent='Cleared.'}catch(e){}};
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));$('view-cluster').hidden=S.tab!=='cluster';$('view-classify').hidden=S.tab!=='classify';$('ctl-cluster').hidden=S.tab!=='cluster';$('ctl-classify').hidden=S.tab!=='classify';$('clrep').hidden=S.tab!=='cluster';if(S.tab==='cluster')refreshCluster(!CHARTS.w);else if(!PRED.src)refreshClassify();else{drawClassify();drawTeach()}});
+$('target').innerHTML=targets().map(t=>'<option value="'+t.id+'"'+(t.id===S.target?' selected':'')+'>'+t.label+'</option>').join('');
+$('target').onchange=e=>{S.target=e.target.value;$('lc').innerHTML='';drawClassify();drawTeach()};
+$('lcbtn').onclick=learningCurve;
+const cdb=dbn(()=>refreshClassify(),200);
+$('C').oninput=e=>{S.C=+e.target.value;$('cval').textContent=Math.pow(10,S.C).toFixed(S.C<0?2:S.C<1?1:0);cdb()};
+$('bal').onchange=e=>{S.bal=e.target.checked;cdb()};
+$('folds').oninput=e=>{S.folds=+e.target.value;$('fv').textContent=S.folds;cdb()};
+$('reshuffle').onclick=()=>{S.foldSeed++;refreshClassify()};
+$('thr').oninput=e=>{S.thr=+e.target.value;$('tv').textContent=S.thr.toFixed(2);if(PRED.src){drawClassify();tryIt();drawTeach();drawSuggest()}};
+$('try').oninput=dbn(tryIt,150);
+['the matcha latte is goated and super cheap','amazing pastries but kind of pricey','lunch buffet on weekdays','hole in the wall with a great vibe','you need to try this near campus'].forEach(t=>{const b=document.createElement('button');b.className='b';b.textContent=t;b.onclick=()=>{$('try').value=t;tryIt()};$('tryex').appendChild(b)});
+const cvEl=$('cv'),tip=$('tip');
+cvEl.addEventListener('mousemove',e=>{const r=cvEl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=100;pts.forEach(p=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;b=p}});
+  if(!b){tip.style.display='none';return}const c=R.pool[b[2]];tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';
+  tip.innerHTML='<b>'+esc(c.spots[0])+'</b><br>“'+esc(c.text.slice(0,160))+'”<br><span style="color:var(--mut)">'+esc(c.src)+(CL?' · cluster '+(CL[b[2]]+1):'')+(c.axial.length?' · '+esc(c.axial.join(', ')):'')+'</span>'});
+cvEl.addEventListener('mouseleave',()=>tip.style.display='none');
+cvEl.addEventListener('click',e=>{const r=cvEl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,bd=100;pts.forEach(p=>{const d=(p[0]-x)**2+(p[1]-y)**2;if(d<bd){bd=d;b=p}});if(b)select(b[2])});
+window.addEventListener('resize',dbn(()=>{if(S.tab==='cluster'&&R.pool)drawMap()},150));
+recomputeRep();
+</script></body></html>

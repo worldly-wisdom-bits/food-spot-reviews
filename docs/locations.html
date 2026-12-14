@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Check &amp; fix pin locations — Berkeley Food Spots</title>
+<style>
+:root{--ink:#1b1f24;--mut:#667085;--line:#e4e7ec;--acc:#1f6feb;--bg:#fff;--soft:#f6f8fb;--ok:#157f3b;--warn:#b45309;--bad:#c2332b}
+@media (prefers-color-scheme:dark){:root{--ink:#e8ebef;--mut:#9aa4b2;--line:#2b323b;--acc:#6ea8ff;--bg:#14171b;--soft:#1b2026;--ok:#4cc27a;--warn:#f5b25a;--bad:#ff7b72}}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;color:var(--ink);background:var(--bg)}
+main{max-width:1100px;margin:0 auto;padding:18px 16px 80px}a{color:var(--acc)}h1{font-size:22px;margin:.3em 0}
+.card{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:12px 0;background:var(--soft)}
+ol{margin:.4em 0;padding-left:1.3em}li{margin:.25em 0}
+button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:7px;padding:7px 12px;cursor:pointer;font-size:13px}
+button:hover:not(:disabled){border-color:var(--acc);color:var(--acc)}button.p:hover:not(:disabled){color:#fff;filter:brightness(1.1)}button.p{background:var(--acc);border-color:var(--acc);color:#fff}button:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+progress{width:260px;height:10px}
+.chips button{border-radius:99px;padding:3px 11px;font-size:12.5px}.chips button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:12.5px}th,td{border-bottom:1px solid var(--line);padding:6px 6px;text-align:left;vertical-align:top}th{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;position:sticky;top:0;background:var(--bg)}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.b{display:inline-block;border-radius:99px;padding:0 8px;font-size:11.5px;font-weight:600}
+.b.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}.b.moved{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.b.review,.b.notfound,.b.error{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}.b.pending{background:var(--line);color:var(--mut)}
+input[type=text]{padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:var(--ink);width:150px;font-size:12px}
+.mut{color:var(--mut)}label.r{display:block;white-space:nowrap}
+</style></head><body><main>
+<p><a href="index.html">← Faceted browser</a></p>
+<h1>Check &amp; fix pin locations</h1>
+<p class="mut">This page asks OpenStreetMap where each address really is, compares that with the pin on your map, and lets you decide what to keep. It cannot run on GitHub’s servers — it runs in <i>your</i> browser, once. The result is a small file that makes every visitor see the corrected pins.</p>
+<div class="card"><b>How to use it</b>
+<ol>
+<li>Open this page from your <b>live GitHub Pages address</b> (not a downloaded file), on a computer with internet.</li>
+<li>Press <b>Start check</b>. It looks up one address per second (OpenStreetMap’s rule), about <span id="eta"></span> minutes in total. You can pause, close the tab and resume later: progress is saved in this browser.</li>
+<li>Look at the <b>Needs review</b> rows. Click the map links to see where the pin and OpenStreetMap disagree and pick <i>keep my pin</i>, <i>use OpenStreetMap</i>, or paste coordinates (right-click a place in Google Maps → click the numbers to copy them).</li>
+<li>Press <b>Download locations.js</b>. In GitHub, open <code>docs/data/</code> → <b>Add file → Upload files</b> → drop it in (it replaces the old one) → Commit. A minute later every visitor sees the verified pins, and the drawer in the browser says “location verified”.</li>
+</ol></div>
+<div class="card">
+ <div class="row"><button class="p" id="start">Start check</button><button id="pause" disabled>Pause</button><button id="retry" disabled>Retry errors</button><button id="reset">Forget saved results</button>
+  <progress id="prog" value="0" max="1"></progress><span id="pstat" class="mut"></span></div>
+ <div class="row" id="summary"></div>
+</div>
+<div class="row chips" id="chips"></div>
+<div class="row"><button class="p" id="dl" disabled>Download locations.js</button><button id="dlcsv" disabled>Download report (CSV)</button><span class="mut" id="dlinfo"></span></div>
+<table><thead><tr><th>Spot / address</th><th>Status</th><th class="n">Δ metres</th><th>Your pin</th><th>OpenStreetMap says</th><th>Use…</th></tr></thead><tbody id="rows"></tbody></table>
+</main>
+<script src="data/spots.js"></script><script src="data/locations.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const FAST=/[?&]fast=1/.test(location.search),DELAY=FAST?0:1100,S=window.SPOTS,OLD=window.LOCATIONS||{};
+const BOX={la:[37.2,38.2],lo:[-122.7,-121.7]};
+let R={},C={},running=false,filter='review';
+try{R=JSON.parse(localStorage.getItem('loc.results')||'{}');C=JSON.parse(localStorage.getItem('loc.choices')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('loc.results',JSON.stringify(R));localStorage.setItem('loc.choices',JSON.stringify(C))}catch(e){}};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$('eta').textContent=Math.ceil(S.length*1.3/60);
+/* ---- address parsing ---- */
+const ORD={first:'1st',second:'2nd',third:'3rd',fourth:'4th',fifth:'5th',sixth:'6th',seventh:'7th',eighth:'8th',ninth:'9th',tenth:'10th'};
+const norm=t=>String(t||'').toLowerCase().replace(/[.,]/g,'').replace(/\b(avenue|ave)\b/g,'ave').replace(/\b(street|st)\b/g,'st').replace(/\b(boulevard|blvd)\b/g,'blvd').replace(/\b(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth)\b/g,m=>ORD[m]);
+function parse(a){
+  const parts=a.split(',').map(x=>x.trim());let street=parts[0].replace(/\s*(#|\b(ste|suite|unit|studio|apt)\b).*$/i,'').trim();
+  const m=street.match(/^(\d+)[A-Za-z]?(?:-\d+)?\s+(.*)$/);const zip=(a.match(/\b(9\d{4})\b/)||[])[1],city=parts[1]||'';
+  return{num:m?m[1]:'',road:m?m[2]:street,city,zip,street:m?m[1]+' '+m[2]:street,full:[street,city,'CA',zip].filter(Boolean).join(', ')};
+}
+const key=t=>norm(t).split(/\s+/).filter(w=>!['n','s','e','w','north','south','east','west','ave','st','blvd','way','rd','dr'].includes(w)).join(' ');
+function miles(a,b){const R=6371000,r=x=>x*Math.PI/180,h=Math.sin(r(b[0]-a[0])/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(r(b[1]-a[1])/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+/* ---- geocode one address (structured → looser → free text) ---- */
+async function nom(params){
+  const u='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=4&countrycodes=us&'+new URLSearchParams(params);
+  for(let t=0;t<3;t++){const r=await fetch(u,{headers:{'Accept':'application/json'}});
+    if(r.status===429||r.status===403||r.status===503){await sleep(FAST?0:8000*(t+1));continue}
+    if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}
+  throw new Error('rate limited')}
+async function lookup(s){
+  const p=parse(s.address),tries=[
+    {street:p.street,city:p.city,state:'California',postalcode:p.zip||''},
+    {street:p.street,city:p.city,state:'California'},
+    {q:p.full}];
+  let best=null;
+  for(let i=0;i<tries.length;i++){
+    if(i)await sleep(DELAY);
+    const q=Object.fromEntries(Object.entries(tries[i]).filter(([k,v])=>v));
+    const j=(await nom(q)).filter(x=>+x.lat>BOX.la[0]&&+x.lat<BOX.la[1]&&+x.lon>BOX.lo[0]&&+x.lon<BOX.lo[1]);
+    for(const x of j){const ad=x.address||{},exact=!!p.num&&String(ad.house_number||'').replace(/\D.*/,'')===p.num&&!!ad.road&&key(ad.road).includes(key(p.road).split(' ')[0]);
+      const c={lat:+x.lat,lon:+x.lon,exact,name:x.display_name,type:x.type,step:i};
+      if(!best||(c.exact&&!best.exact))best=c;if(best.exact)break}
+    if(best&&best.exact)break;
+  }
+  return best;
+}
+function judge(s,o){
+  const here=[s.lat,s.lng];
+  if(!o)return{status:'notfound'};
+  const d=s.lat!=null?miles(here,[o.lat,o.lon]):null;
+  if(d==null)return{status:'moved',d:null};
+  if(o.exact)return{status:d<=75?'ok':'moved',d:Math.round(d)};
+  return{status:d<=150?'ok':'review',d:Math.round(d)};
+}
+/* ---- run ---- */
+async function run(onlyErrors){
+  running=true;$('start').disabled=true;$('pause').disabled=false;$('retry').disabled=true;
+  for(const s of S){if(!running)break;const r=R[s.name];if(onlyErrors?!(r&&r.status==='error'):!!r)continue;
+    try{const o=await lookup(s);R[s.name]=Object.assign({osm:o,t:Date.now()},judge(s,o))}catch(e){R[s.name]={status:'error',msg:String(e.message||e)}}
+    save();progress();if(Object.keys(R).length%8===0)draw();if(DELAY)await sleep(DELAY)}
+  running=false;$('start').disabled=false;$('pause').disabled=true;progress();draw();
+}
+function progress(){
+  const done=S.filter(s=>R[s.name]).length,cnt={};S.forEach(s=>{const k=R[s.name]?R[s.name].status:'pending';cnt[k]=(cnt[k]||0)+1});
+  $('prog').max=S.length;$('prog').value=done;$('pstat').textContent=done+' / '+S.length+' checked';
+  $('retry').disabled=running||!cnt.error;$('dl').disabled=done===0;$('dlcsv').disabled=done===0;
+  $('start').textContent=done&&done<S.length?'Resume check':done===S.length?'Re-check unchecked':'Start check';
+  const L={ok:'pin matches (≤75 m / street-level ≤150 m)',moved:'OpenStreetMap disagrees on an exact address',review:'ambiguous — needs your eyes',notfound:'not found',error:'lookup failed'};
+  $('summary').innerHTML=Object.keys(L).map(k=>'<span class="b '+k+'">'+(cnt[k]||0)+'</span> <span class="mut">'+L[k]+'</span>').join(' &nbsp; ');
+  const chips=[['review','Needs review'],['moved','Moved'],['ok','OK'],['notfound','Not found'],['error','Errors'],['all','All']];
+  $('chips').innerHTML=chips.map(([k,l])=>'<button data-f="'+k+'" class="'+(filter===k?'on':'')+'">'+l+(k==='all'?'':' ('+(k==='review'?(cnt.review||0)+(cnt.notfound||0):(cnt[k]||0))+')')+'</button>').join('');
+  $('chips').querySelectorAll('button').forEach(b=>b.onclick=()=>{filter=b.dataset.f;progress();draw()});
+}
+const link=(la,lo)=>'https://www.openstreetmap.org/?mlat='+la+'&mlon='+lo+'#map=18/'+la+'/'+lo;
+const gm=a=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
+function defChoice(s,r){return r.status==='moved'?'osm':'keep'}
+function draw(){
+  const rows=S.filter(s=>{const r=R[s.name];if(!r)return filter==='all';if(filter==='all')return true;if(filter==='review')return r.status==='review'||r.status==='notfound';return r.status===filter}).sort((a,b)=>(R[b.name]?.d||0)-(R[a.name]?.d||0));
+  $('rows').innerHTML=rows.map(s=>{const r=R[s.name]||{status:'pending'},o=r.osm,ch=C[s.name]||{c:defChoice(s,r)};
+    return '<tr data-n="'+esc(s.name)+'"><td><b>'+esc(s.name)+'</b><br><span class="mut">'+esc(s.address)+'</span></td><td><span class="b '+r.status+'">'+r.status+'</span>'+(r.msg?'<div class="mut">'+esc(r.msg)+'</div>':'')+'</td><td class="n">'+(r.d??'')+'</td>'
+     +'<td>'+(s.lat!=null?'<a target="_blank" href="'+link(s.lat,s.lng)+'">'+s.lat.toFixed(5)+', '+s.lng.toFixed(5)+'</a>'+(s.approx?'<br><span class="mut">estimated</span>':''):'<span class="mut">none</span>')+'<br><a target="_blank" href="'+gm(s.address)+'">Google Maps ↗</a></td>'
+     +'<td>'+(o?'<a target="_blank" href="'+link(o.lat,o.lon)+'">'+o.lat.toFixed(5)+', '+o.lon.toFixed(5)+'</a><br><span class="mut">'+(o.exact?'exact house number':'street-level only')+'</span>':'<span class="mut">—</span>')+'</td>'
+     +'<td><label class="r"><input type="radio" name="c'+esc(s.name)+'" value="keep" '+(ch.c==='keep'?'checked':'')+'> keep my pin</label>'+(o?'<label class="r"><input type="radio" name="c'+esc(s.name)+'" value="osm" '+(ch.c==='osm'?'checked':'')+'> use OpenStreetMap</label>':'')
+     +'<label class="r"><input type="radio" name="c'+esc(s.name)+'" value="man" '+(ch.c==='man'?'checked':'')+'> mine: <input type="text" placeholder="37.8700, -122.2600" value="'+esc(ch.m||'')+'"></label></td></tr>'}).join('')||'<tr><td colspan="6" class="mut">Nothing in this group yet.</td></tr>';
+  document.querySelectorAll('#rows tr[data-n]').forEach(tr=>{const n=tr.dataset.n;
+    tr.querySelectorAll('input[type=radio]').forEach(i=>i.onchange=()=>{C[n]=Object.assign(C[n]||{},{c:i.value});save()});
+    const t=tr.querySelector('input[type=text]');t.oninput=()=>{C[n]=Object.assign(C[n]||{},{c:'man',m:t.value});tr.querySelector('input[value=man]').checked=true;save()}});
+}
+/* ---- output ---- */
+function final(){
+  const out={},rep=[['name','address','status','choice','lat','lng','metres_from_original','osm_exact']];
+  S.forEach(s=>{const r=R[s.name];if(!r){if(OLD[s.name])out[s.name]=OLD[s.name];return}
+    const ch=C[s.name]||{c:defChoice(s,r)};let e=null;
+    if(ch.c==='man'){const m=String(ch.m||'').match(/(-?\d+\.\d+)[,\s]+(-?\d+\.\d+)/);if(m)e={lat:+m[1],lng:+m[2],status:'manual'}}
+    else if(ch.c==='osm'&&r.osm)e={lat:r.osm.lat,lng:r.osm.lon,status:'verified'};
+    else if(s.lat!=null&&(r.status==='ok'))e={lat:s.lat,lng:s.lng,status:'verified'};
+    else if(s.lat!=null&&ch.c==='keep'&&C[s.name])e={lat:s.lat,lng:s.lng,status:'manual'};   // you looked and chose to keep it
+    if(e)out[s.name]=e;
+    rep.push([s.name,s.address,r.status,ch.c,e?e.lat:'',e?e.lng:'',r.d??'',r.osm?r.osm.exact:'']);});
+  return{out,rep};
+}
+const dl=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click()};
+$('dl').onclick=()=>{const {out}=final();dl('locations.js','/* Generated by locations.html on '+new Date().toISOString().slice(0,10)+' */\nwindow.LOCATIONS='+JSON.stringify(out,null,1)+';\n','text/javascript');$('dlinfo').textContent=Object.keys(out).length+' spots written. Now upload it to docs/data/ on GitHub.'};
+$('dlcsv').onclick=()=>{const {rep}=final();dl('location-report.csv',rep.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
+$('start').onclick=()=>run(false);$('pause').onclick=()=>{running=false};$('retry').onclick=()=>run(true);
+$('reset').onclick=()=>{if(confirm('Forget all saved results and choices in this browser?')){R={};C={};save();progress();draw()}};
+progress();draw();
+if(/[?&]auto=1/.test(location.search))run(false);
+</script></body></html>
