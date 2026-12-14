@@ -600,13 +600,13 @@ window.LOCATIONS={
     "status": "verified"
   },
   "Kinda Izakaya": {
-    "lat": 37.8710686,
-    "lng": -122.2772717,
+    "lat": 37.8718309,
+    "lng": -122.272119,
     "status": "manual"
   },
   "Kiraku": {
-    "lat": 37.85691833496094,
-    "lng": -122.25957489013672,
+    "lat": 37.8636499,
+    "lng": -122.2588764,
     "status": "manual"
   },
   "Kirala": {
@@ -850,9 +850,9 @@ window.LOCATIONS={
     "status": "verified"
   },
   "Original Pollo": {
-    "lat": 37.872355,
-    "lng": -122.2682095,
-    "status": "verified"
+    "lat": 37.868255615234375,
+    "lng": -122.26777648925781,
+    "status": "manual"
   },
   "OX 9 L州Lanzhou Handpulled Noodles": {
     "lat": 37.867,
@@ -1115,8 +1115,8 @@ window.LOCATIONS={
     "status": "verified"
   },
   "The Line Cafe": {
-    "lat": 37.82035827636719,
-    "lng": -122.26683044433594,
+    "lat": 37.854465,
+    "lng": -122.259997,
     "status": "manual"
   },
   "The Local Butcher Shop": {
@@ -1165,9 +1165,9 @@ window.LOCATIONS={
     "status": "verified"
   },
   "Tsuruya Ramen": {
-    "lat": 37.8732948,
-    "lng": -122.2689168,
-    "status": "verified"
+    "lat": 37.87337112426758,
+    "lng": -122.26858520507812,
+    "status": "manual"
   },
   "U :Dessert Story": {
     "lat": 37.8741308,
