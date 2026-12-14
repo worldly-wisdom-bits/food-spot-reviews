@@ -45,6 +45,9 @@ body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,san
 mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 #main{flex:1;position:relative;min-width:0}#map{position:absolute;inset:0}
 #nomap{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:var(--mut);padding:30px;background:var(--soft)}
+#closedb,.cb{display:inline-block;background:#c2332b;color:#fff;border-radius:4px;padding:0 6px;font-size:10.5px;font-weight:700;letter-spacing:.03em;vertical-align:1px;margin-left:4px}
+.item.closed b,.item.closed .m{opacity:.7}
+#cbanner{margin:8px 0 0;padding:7px 10px;border-radius:6px;background:color-mix(in srgb,#c2332b 14%,transparent);border:1px solid #c2332b;color:var(--ink);font-size:12.5px}
 #badge{position:absolute;left:50px;top:10px;z-index:500;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;box-shadow:0 1px 4px #0002}
 #drawer{position:absolute;right:0;top:0;bottom:0;width:380px;max-width:92%;background:var(--bg);border-left:1px solid var(--line);z-index:700;transform:translateX(100%);transition:transform .18s;display:flex;flex-direction:column;box-shadow:-4px 0 14px #0002}
 #drawer.open{transform:none}
@@ -63,7 +66,7 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 <div id="app">
 <aside id="side">
   <div id="head"><h1>Berkeley Food Spots</h1>
-    <p><span id="tot"></span> spots · <span id="nrev"></span> hand-coded Reddit / Beli / blog comments · <a href="analysis.html">classification &amp; clustering findings →</a></p></div>
+    <p><span id="tot"></span> spots · <span id="nrev"></span> hand-coded Reddit / Beli / blog comments · <a href="lab.html"><b>Clustering &amp; classification lab →</b></a> · <a href="analysis.html">findings</a></p></div>
   <form id="q" onsubmit="return false"><input id="qi" type="search" placeholder="BM25 search: cheap breakfast burrito…" autocomplete="off"></form>
   <div id="ex"></div>
   <div id="dist"><div class="lbl">Distance from</div>
@@ -78,9 +81,13 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
   <div id="drawer"><button id="dx" aria-label="Close">×</button><div id="dh"><h2></h2><div class="chips"></div><div id="dm" style="font-size:12px;color:var(--mut);margin-top:6px"></div></div><div id="db"></div></div></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data/spots.js?v=sync-pins-9"></script>
+<script src="data/spots.js?business-status-20261214"></script>
+<script src="data/locations.js?v=sync-pins-9"></script>
 <script>
 const S=window.SPOTS;
+
+/* verified locations (written by locations.html, see README): override the original pins for every visitor */
+S.forEach(s=>{const L=(window.LOCATIONS||{})[s.name];s.locStatus=L?L.status:(s.locStatus||(s.approx?'approximate':'unchecked'));if(L&&Number.isFinite(L.lat)&&Number.isFinite(L.lng)){s.lat=L.lat;s.lng=L.lng}});
 /* ---------- facet definitions: manual (hand-coded) vs automatic (model output) ---------- */
 const uniq=a=>[...new Set(a.filter(Boolean))];
 S.forEach(s=>{
@@ -100,8 +107,13 @@ const FACETS=[
  {k:'ci',title:'City',kind:'man',get:s=>[s.city],cap:5},
  {k:'th',title:'Induced theme (K-means, k=8)',kind:'aut',sub:'Unsupervised clusters of comment text — no labels used.',get:s=>s.themes.length?s.themes:['(name only — nothing to cluster)'],cap:9},
  {k:'au',title:'Model-predicted axial codes',kind:'aut',sub:'Logistic regression on TF-IDF; cross-validated for coded comments.',get:s=>s.auto.length?s.auto:['(none predicted)']},
+ {k:'op',title:'Business status',kind:'man',get:s=>[s.closed?'Permanently closed':'Open']},
  {k:'mn',title:'Times mentioned',kind:'man',get:s=>[s.nrev>=3?'3+ comments':s.nrev===2?'2 comments':'1 comment']},
 ];
+/* facets sent from lab.html (browser storage; only on this computer) */
+[['labcl','Lab clusters','foodlab.clusters'],['labpr','Lab prediction','foodlab.preds']].forEach(([k,title,key])=>{try{const o=JSON.parse(localStorage.getItem(key)||'null');if(!o||!o.labels)return;
+  S.forEach(s=>{s['_'+k]=uniq(s.reviews.map(r=>o.labels[r.cid]))});
+  FACETS.push({k,title:title+': '+o.desc,kind:'aut',sub:'Sent from the Lab on this computer.',get:s=>s['_'+k].length?s['_'+k]:['(none)'],cap:9})}catch(e){}});
 const sel={};FACETS.forEach(f=>sel[f.k]=new Set());
 const st={q:'',center:[37.8719,-122.2585],radius:0,scores:null,open:new Set()};
 /* ---------- BM25: review-level index, matching the Python notebook ---------- */
@@ -179,8 +191,8 @@ function render(){
   if(st.scores)res.sort((a,b)=>st.scores.sc[b.id]-st.scores.sc[a.id]);else res.sort((a,b)=>(dist(a)??99)-(dist(b)??99)||b.nrev-a.nrev);
   const mx=st.scores?Math.max(...res.map(s=>st.scores.sc[s.id]),1e-9):1;
   if(layer){layer.clearLayers();
-    res.filter(s=>s.lat!=null).forEach(s=>{const m=L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',iconSize:[13,13],html:'<div style="width:13px;height:13px;border-radius:50%;background:'+(COL[s.type]||'#667085')+';border:2px solid #fff;box-shadow:0 0 0 1px #0004"></div>'})});
-      m.on('click',()=>openSpot(s));m.bindTooltip(esc(s.name));m.addTo(layer)});
+    res.filter(s=>s.lat!=null).forEach(s=>{const m=L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',iconSize:[17,17],iconAnchor:[8.5,8.5],html:'<div style="width:13px;height:13px;border-radius:50%;background:'+(s.closed?'#9aa4b2':(COL[s.type]||'#667085'))+';border:2px solid '+(s.closed?'#c2332b':'#fff')+';box-shadow:0 0 0 1px #0004;opacity:'+(s.closed?.8:1)+'"></div>'})});
+      m.on('click',()=>openSpot(s));m.bindTooltip(esc(s.name)+(s.closed?' (permanently closed)':''));m.addTo(layer)});
     if(ring){map.removeLayer(ring);ring=null}
     if(st.radius>0){ring=L.circle(st.center,{radius:st.radius*1609.34,color:'#1f6feb',weight:1,fillOpacity:.04}).addTo(map)}}
   document.getElementById('badge').textContent=res.length+' of '+S.length+' spots'+(st.scores?' · ranked by BM25':'');
@@ -188,7 +200,7 @@ function render(){
   const terms=st.scores?st.scores.terms:null;
   document.getElementById('list').innerHTML=res.slice(0,150).map(s=>{
     const sn=terms?bestSnippet(s):null;
-    return '<div class="item" data-id="'+s.id+'"><b>'+esc(s.name)+'</b> <span class="m">'+esc(s.type)+(s.cuisine?' · '+esc(s.cuisine):'')+' · '+esc(s.city)+' · '+s.nrev+' comment'+(s.nrev>1?'s':'')+'</span>'
+    return '<div class="item'+(s.closed?' closed':'')+'" data-id="'+s.id+'"><b>'+esc(s.name)+'</b>'+(s.closed?'<span class="cb">PERMANENTLY CLOSED</span>':'')+' <span class="m">'+esc(s.type)+(s.cuisine?' · '+esc(s.cuisine):'')+' · '+esc(s.city)+' · '+s.nrev+' comment'+(s.nrev>1?'s':'')+'</span>'
      +(sn?'<div class="sn">“'+hl(sn.text.length>180?sn.text.slice(0,180)+'…':sn.text,terms)+'”</div>':'')
      +(terms?'<div class="bar"><i style="width:'+Math.round(100*st.scores.sc[s.id]/mx)+'%"></i></div><div class="m">BM25 '+st.scores.sc[s.id].toFixed(2)+' · matched: <b>'+([...st.scores.why[s.id]].join(', ')||'—')+'</b>'+(st.scores.miss[s.id].length?' · <span style="opacity:.7">missing: '+st.scores.miss[s.id].join(', ')+'</span>':'')+'</div>':'')+'</div>'}).join('')||'<p style="padding:14px;color:var(--mut)">No spots match these filters.</p>';
   document.querySelectorAll('#list .item').forEach(el=>el.onclick=()=>{const s=S[+el.dataset.id];if(map&&s.lat!=null)map.setView([s.lat,s.lng],16);openSpot(s)});
@@ -196,9 +208,12 @@ function render(){
 }
 function openSpot(s){
   const d=document.getElementById('drawer'),terms=st.scores?st.scores.terms:null;
-  d.querySelector('h2').textContent=s.name;
+  d.querySelector('h2').innerHTML=esc(s.name)+(s.closed?'<span class="cb">CLOSED</span>':'');
   d.querySelector('.chips').innerHTML='<span class="chip">'+esc(s.type)+'</span>'+(s.cuisine?'<span class="chip">'+esc(s.cuisine)+'</span>':'')+s.themes.map(t=>'<span class="chip" style="background:var(--autobg);color:var(--auto)">'+esc(t)+'</span>').join('');
-  document.getElementById('dm').innerHTML=esc(s.address)+'<br>'+(dist(s)!=null?dist(s).toFixed(2)+' mi from centre · ':'')+'<b>'+s.nrev+'</b> comment'+(s.nrev>1?'s':'');
+  const LS={corrected:'📍 address match applied (this browser)',verified:'📍 address-geocoded; exact position not independently verified',manual:'📍 location placed manually',approximate:'⚠ approximate location (not yet verified)',unchecked:'⚠ location not yet verified'};
+  document.getElementById('dm').innerHTML=esc(s.address)+'<br><span style="font-size:11.5px">Latitude: '+s.lat+' | Longitude: '+s.lng+'</span><br>'+(dist(s)!=null?dist(s).toFixed(2)+' mi from centre · ':'')+'<b>'+s.nrev+'</b> comment'+(s.nrev>1?'s':'')+'<br><span style="font-size:11.5px">'+(LS[s.locStatus]||LS.unchecked)+'</span>'+(map?' <button class="more" id="chk">Check address on map</button><span id="chkout" style="font-size:11.5px"></span>':'');
+  document.getElementById('dm').insertAdjacentHTML('afterbegin',s.closed?'<div id="cbanner"><b>Permanently closed.</b> This spot no longer operates; the comments below are from when it was open.</div>':'');
+  const cb=document.getElementById('chk');if(cb)cb.onclick=()=>checkPin(s);
   document.getElementById('db').innerHTML=s.reviews.map(r=>{
     const man=r.axial.map(a=>'<span class="pill">'+esc(a)+'</span>').join('')||'<span style="color:var(--mut)">—</span>';
     const aut=r.auto.map(a=>'<span class="pill a">'+esc(a)+'</span>').join('')||'<span style="color:var(--mut)">—</span>';
@@ -206,6 +221,12 @@ function openSpot(s){
     +'<dl class="codes"><dt>initial</dt><dd>'+esc(r.initial||'—')+'</dd>'+(r.focused?'<dt>focused</dt><dd>'+esc(r.focused)+'</dd>':'')
     +'<dt>axial (you)</dt><dd>'+man+'</dd><dt class="a">axial (model)</dt><dd>'+aut+'</dd><dt class="a">theme</dt><dd class="a">'+esc(r.cluster||'—')+'</dd></dl></div>'}).join('');
   d.classList.add('open');document.getElementById('db').scrollTop=0;
+}
+/* User-triggered address correction; persist locally without claiming global verification. */
+function checkPin(s){
+ const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address);
+ window.open(url,'_blank','noopener,noreferrer');
+ const o=document.getElementById('chkout');if(o)o.textContent=' Opened external address search; saved pin unchanged.';
 }
 /* ---------- wiring ---------- */
 document.getElementById('dx').onclick=()=>document.getElementById('drawer').classList.remove('open');
