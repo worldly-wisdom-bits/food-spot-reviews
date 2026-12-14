@@ -1,4 +1,3 @@
-/* Location overrides supplied by project author. */
 window.LOCATIONS={
   "900 Grayson": {
     "lat": 37.8551744,
@@ -541,9 +540,9 @@ window.LOCATIONS={
     "status": "verified"
   },
   "Impressions of Lan Zhou": {
-    "lat": 37.8753462,
-    "lng": -122.2600012,
-    "status": "verified"
+    "lat": 37.8751784,
+    "lng": -122.260309,
+    "status": "manual"
   },
   "Insomnia Cookies": {
     "lat": 37.8688,
@@ -606,8 +605,8 @@ window.LOCATIONS={
     "status": "manual"
   },
   "Kiraku": {
-    "lat": 37.8695157,
-    "lng": -122.2594001,
+    "lat": 37.85691833496094,
+    "lng": -122.25957489013672,
     "status": "manual"
   },
   "Kirala": {
