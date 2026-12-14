@@ -1,6 +1,6 @@
 # Berkeley / Bay Area Food Spots — Faceted Browser
 
-Info 202 final project. A faceted browser over **364 hand-coded comments about 245 food spots** (Reddit threads, a food blog, Beli, word of mouth), with:
+Info 202 final project. A faceted browser over **364 hand-coded comments about 244 food spots** (Reddit threads, a food blog, Beli, word of mouth), with:
 
 - **Hand-built facets**: venue type, cuisine, axial codes, coding status, source, city, times mentioned
 - **Automatic facets**: unsupervised text clusters (K-means, k=8) and model-predicted axial codes (TF-IDF + logistic regression)
