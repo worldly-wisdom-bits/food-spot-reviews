@@ -81,7 +81,7 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
   <div id="drawer"><button id="dx" aria-label="Close">×</button><div id="dh"><h2></h2><div class="chips"></div><div id="dm" style="font-size:12px;color:var(--mut);margin-top:6px"></div></div><div id="db"></div></div></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data/spots.js?v=sync-pins-9"></script>
+<script src="data/spots.js?business-status-20261214"></script>
 <script src="data/locations.js?v=sync-pins-9"></script>
 <script>
 const S=window.SPOTS;
@@ -107,7 +107,7 @@ const FACETS=[
  {k:'ci',title:'City',kind:'man',get:s=>[s.city],cap:5},
  {k:'th',title:'Induced theme (K-means, k=8)',kind:'aut',sub:'Unsupervised clusters of comment text — no labels used.',get:s=>s.themes.length?s.themes:['(name only — nothing to cluster)'],cap:9},
  {k:'au',title:'Model-predicted axial codes',kind:'aut',sub:'Logistic regression on TF-IDF; cross-validated for coded comments.',get:s=>s.auto.length?s.auto:['(none predicted)']},
- {k:'op',title:'Business status',kind:'man',get:s=>[s.closed?'Permanently closed':'Open (as far as I know)']},
+ {k:'op',title:'Business status',kind:'man',get:s=>[s.closed?'Permanently closed':'Open']},
  {k:'mn',title:'Times mentioned',kind:'man',get:s=>[s.nrev>=3?'3+ comments':s.nrev===2?'2 comments':'1 comment']},
 ];
 /* facets sent from lab.html (browser storage; only on this computer) */
