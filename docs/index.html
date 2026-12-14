@@ -81,13 +81,13 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
   <div id="drawer"><button id="dx" aria-label="Close">×</button><div id="dh"><h2></h2><div class="chips"></div><div id="dm" style="font-size:12px;color:var(--mut);margin-top:6px"></div></div><div id="db"></div></div></div>
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script src="data/spots.js?v=manual-fixes-4"></script>
-<script src="data/locations.js?v=manual-fixes-4"></script>
+<script src="data/spots.js?v=pin-lock-5"></script>
+<script src="data/locations.js?v=pin-lock-5"></script>
 <script>
 const S=window.SPOTS;
-let localLocations={};try{localLocations=JSON.parse(localStorage.getItem('food-spots-location-fixes-v3')||'{}')}catch(e){}
+
 /* verified locations (written by locations.html, see README): override the original pins for every visitor */
-S.forEach(s=>{const L=localLocations[s.name]||(window.LOCATIONS||{})[s.name];s.locStatus=L?L.status:(s.locStatus||(s.approx?'approximate':'unchecked'));if(L&&Number.isFinite(L.lat)&&Number.isFinite(L.lng)){s.lat=L.lat;s.lng=L.lng}});
+S.forEach(s=>{const L=(window.LOCATIONS||{})[s.name];s.locStatus=L?L.status:(s.locStatus||(s.approx?'approximate':'unchecked'));if(L&&Number.isFinite(L.lat)&&Number.isFinite(L.lng)){s.lat=L.lat;s.lng=L.lng}});
 /* ---------- facet definitions: manual (hand-coded) vs automatic (model output) ---------- */
 const uniq=a=>[...new Set(a.filter(Boolean))];
 S.forEach(s=>{
@@ -210,8 +210,8 @@ function openSpot(s){
   const d=document.getElementById('drawer'),terms=st.scores?st.scores.terms:null;
   d.querySelector('h2').innerHTML=esc(s.name)+(s.closed?'<span class="cb">CLOSED</span>':'');
   d.querySelector('.chips').innerHTML='<span class="chip">'+esc(s.type)+'</span>'+(s.cuisine?'<span class="chip">'+esc(s.cuisine)+'</span>':'')+s.themes.map(t=>'<span class="chip" style="background:var(--autobg);color:var(--auto)">'+esc(t)+'</span>').join('');
-  const LS={corrected:'📍 address match applied (this browser)',verified:'📍 location verified against OpenStreetMap',manual:'📍 location placed by hand',approximate:'⚠ approximate location (not yet verified)',unchecked:'⚠ location not yet verified'};
-  document.getElementById('dm').innerHTML=esc(s.address)+'<br><span style="font-size:11.5px">Latitude: '+s.lat+' | Longitude: '+s.lng+'</span><br>'+(dist(s)!=null?dist(s).toFixed(2)+' mi from centre · ':'')+'<b>'+s.nrev+'</b> comment'+(s.nrev>1?'s':'')+'<br><span style="font-size:11.5px">'+(LS[s.locStatus]||LS.unchecked)+'</span>'+(map?' <button class="more" id="chk">correct pin from address</button><span id="chkout" style="font-size:11.5px"></span>':'');
+  const LS={corrected:'📍 address match applied (this browser)',verified:'📍 address-geocoded; exact position not independently verified',manual:'📍 location placed manually',approximate:'⚠ approximate location (not yet verified)',unchecked:'⚠ location not yet verified'};
+  document.getElementById('dm').innerHTML=esc(s.address)+'<br><span style="font-size:11.5px">Latitude: '+s.lat+' | Longitude: '+s.lng+'</span><br>'+(dist(s)!=null?dist(s).toFixed(2)+' mi from centre · ':'')+'<b>'+s.nrev+'</b> comment'+(s.nrev>1?'s':'')+'<br><span style="font-size:11.5px">'+(LS[s.locStatus]||LS.unchecked)+'</span>'+(map?' <button class="more" id="chk">Check address on map</button><span id="chkout" style="font-size:11.5px"></span>':'');
   document.getElementById('dm').insertAdjacentHTML('afterbegin',s.closed?'<div id="cbanner"><b>Permanently closed.</b> This spot no longer operates; the comments below are from when it was open.</div>':'');
   const cb=document.getElementById('chk');if(cb)cb.onclick=()=>checkPin(s);
   document.getElementById('db').innerHTML=s.reviews.map(r=>{
@@ -223,19 +223,10 @@ function openSpot(s){
   d.classList.add('open');document.getElementById('db').scrollTop=0;
 }
 /* User-triggered address correction; persist locally without claiming global verification. */
-async function checkPin(s){
- const o=document.getElementById('chkout');const btn=document.getElementById('chk');if(btn)btn.disabled=true;o.textContent=' checking…';
- try{
- const a=s.address;if(!a)throw Error('No address');
- const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q='+encodeURIComponent(a));
- if(!r.ok)throw Error('Address service unavailable');const j=await r.json();
- if(!j.length){o.textContent=' Address not found; original pin retained.';return}
- const g=[Number(j[0].lat),Number(j[0].lon)];if(!g.every(Number.isFinite))throw Error('Invalid coordinates');
- if(!confirm('Move '+s.name+' to this address match?\n'+j[0].display_name))return;
- s.lat=g[0];s.lng=g[1];s.locStatus='corrected';localLocations[s.name]={lat:s.lat,lng:s.lng,status:s.locStatus};
- try{localStorage.setItem('food-spots-location-fixes-v3',JSON.stringify(localLocations))}catch(e){}
- render();if(map)map.setView(g,16);openSpot(s);
- }catch(e){o.textContent=' Correction failed; original pin retained.'}finally{if(btn)btn.disabled=false}
+function checkPin(s){
+ const url='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(s.name+' '+s.address);
+ window.open(url,'_blank','noopener,noreferrer');
+ const o=document.getElementById('chkout');if(o)o.textContent=' Opened external address search; saved pin unchanged.';
 }
 /* ---------- wiring ---------- */
 document.getElementById('dx').onclick=()=>document.getElementById('drawer').classList.remove('open');
