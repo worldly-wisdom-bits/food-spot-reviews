@@ -45,6 +45,9 @@ body{font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,san
 mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 #main{flex:1;position:relative;min-width:0}#map{position:absolute;inset:0}
 #nomap{display:none;position:absolute;inset:0;align-items:center;justify-content:center;text-align:center;color:var(--mut);padding:30px;background:var(--soft)}
+#closedb,.cb{display:inline-block;background:#c2332b;color:#fff;border-radius:4px;padding:0 6px;font-size:10.5px;font-weight:700;letter-spacing:.03em;vertical-align:1px;margin-left:4px}
+.item.closed b,.item.closed .m{opacity:.7}
+#cbanner{margin:8px 0 0;padding:7px 10px;border-radius:6px;background:color-mix(in srgb,#c2332b 14%,transparent);border:1px solid #c2332b;color:var(--ink);font-size:12.5px}
 #badge{position:absolute;left:50px;top:10px;z-index:500;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:3px 11px;font-size:12px;box-shadow:0 1px 4px #0002}
 #drawer{position:absolute;right:0;top:0;bottom:0;width:380px;max-width:92%;background:var(--bg);border-left:1px solid var(--line);z-index:700;transform:translateX(100%);transition:transform .18s;display:flex;flex-direction:column;box-shadow:-4px 0 14px #0002}
 #drawer.open{transform:none}
@@ -63,7 +66,7 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 <div id="app">
 <aside id="side">
   <div id="head"><h1>Berkeley Food Spots</h1>
-    <p><span id="tot"></span> spots · <span id="nrev"></span> hand-coded Reddit / Beli / blog comments · <a href="analysis.html">classification &amp; clustering findings →</a></p></div>
+    <p><span id="tot"></span> spots · <span id="nrev"></span> hand-coded Reddit / Beli / blog comments · <a href="lab.html"><b>Clustering &amp; classification lab →</b></a> · <a href="analysis.html">findings</a></p></div>
   <form id="q" onsubmit="return false"><input id="qi" type="search" placeholder="Ask in plain English: cheap breakfast burrito…" autocomplete="off"></form>
   <div id="ex"></div>
   <div id="dist"><div class="lbl">Distance from</div>
@@ -79,8 +82,11 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 </div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/spots.js"></script>
+<script src="data/locations.js"></script>
 <script>
 const S=window.SPOTS;
+/* verified locations (written by locations.html, see README): override the original pins for every visitor */
+S.forEach(s=>{const L=(window.LOCATIONS||{})[s.name];s.locStatus=L?L.status:(s.approx?'approximate':'unchecked');if(L&&L.lat!=null){s.lat=L.lat;s.lng=L.lng}});
 /* ---------- facet definitions: manual (hand-coded) vs automatic (model output) ---------- */
 const uniq=a=>[...new Set(a.filter(Boolean))];
 S.forEach(s=>{
@@ -100,35 +106,53 @@ const FACETS=[
  {k:'ci',title:'City',kind:'man',get:s=>[s.city],cap:5},
  {k:'th',title:'Induced theme (K-means, k=8)',kind:'aut',sub:'Unsupervised clusters of comment text — no labels used.',get:s=>s.themes.length?s.themes:['(name only — nothing to cluster)'],cap:9},
  {k:'au',title:'Model-predicted axial codes',kind:'aut',sub:'Logistic regression on TF-IDF; cross-validated for coded comments.',get:s=>s.auto.length?s.auto:['(none predicted)']},
+ {k:'op',title:'Business status',kind:'man',get:s=>[s.closed?'Permanently closed':'Open (as far as I know)']},
  {k:'mn',title:'Times mentioned',kind:'man',get:s=>[s.nrev>=3?'3+ comments':s.nrev===2?'2 comments':'1 comment']},
 ];
+/* facets sent from lab.html (browser storage; only on this computer) */
+[['labcl','Lab clusters','foodlab.clusters'],['labpr','Lab prediction','foodlab.preds']].forEach(([k,title,key])=>{try{const o=JSON.parse(localStorage.getItem(key)||'null');if(!o||!o.labels)return;
+  S.forEach(s=>{s['_'+k]=uniq(s.reviews.map(r=>o.labels[r.cid]))});
+  FACETS.push({k,title:title+': '+o.desc,kind:'aut',sub:'Sent from the Lab on this computer.',get:s=>s['_'+k].length?s['_'+k]:['(none)'],cap:9})}catch(e){}});
 const sel={};FACETS.forEach(f=>sel[f.k]=new Set());
 const st={q:'',center:[37.8719,-122.2585],radius:0,scores:null,open:new Set()};
-/* ---------- search: BM25 over one document per spot ---------- */
-const STOP=new Set('a an the and or of to in on at for with is are was were be it its i me my we you your this that these those what where which who how do does can any some find show want looking like get good place places spot spots near around really very just have has'.split(' '));
-const stem=w=>w.replace(/(ies)$/,'y').replace(/(ing|ed|es|s)$/,m=>w.length>4?'':m);
-const tok=t=>(t.toLowerCase().match(/[a-z0-9']+/g)||[]).map(w=>w.replace(/'s$/,'')).filter(w=>w.length>1&&!STOP.has(w)).map(stem);
-const SYN={cheap:['affordable','price','value','budget'],affordable:['cheap','price','value'],breakfast:['brunch'],brunch:['breakfast'],students:['campus','student','undergrad','flex'],student:['campus','undergrad','flex'],campus:['student','flex'],
- vegan:['vegetarian','plant'],date:['fancy','special','occasion'],fancy:['special','occasion'],beer:['brewery','brew','ipa'],coffee:['cafe','espresso','roast'],sweet:['dessert','pastry','cake'],dessert:['sweet','pastry','ice'],
- noodles:['ramen','noodle','udon','pho'],noodle:['ramen','noodles'],fast:['quick','takeout','window'],quick:['fast','takeout'],late:['night'],pizza:['pizzeria'],bread:['bakery','sandwich','pastry']};
-const docs=S.map(s=>{const f=[s.name,s.name,s.name,s.type,s.type,s.cuisine,s.cuisine,s.cuisine,s.axial.join(' '),s.city].join(' ')+' '+s.reviews.map(r=>r.text).join(' ');return tok(f)});
-const N=docs.length,avg=docs.reduce((a,d)=>a+d.length,0)/N,df={};
-docs.forEach(d=>new Set(d).forEach(w=>df[w]=(df[w]||0)+1));
-const tfs=docs.map(d=>{const m={};d.forEach(w=>m[w]=(m[w]||0)+1);return m});
+/* ---------- search: review-level matching, idf-weighted, coverage-aware ---------- */
+/* Each comment is its own mini-document. A spot's score is its single best-matching comment (all query words in the
+   same comment counts most), plus half credit for query words that only appear in OTHER comments or in its
+   name/type/cuisine. Synonyms count 40% of an exact match and are never "required". */
+const STOP=new Set('a an the and or of to in on at for with is are was were be it its i me my we you your this that these those what where which who how do does can any some find show want looking like get good best great favorite nice place places spot spots near around really very just have has'.split(' '));
+const stem=w=>{w=w.replace(/'s$/,'');if(w.length>4)w=w.replace(/ies$/,'y').replace(/(ing|ed|es|s)$/,'');if(w.length>3)w=w.replace(/e$/,'');return w};
+const tok=t=>(t.toLowerCase().match(/[a-z0-9']+/g)||[]).filter(w=>w.length>1&&!STOP.has(w)).map(stem);
+const SYN_RAW={cheap:['affordable','budget','inexpensive','bargain','reasonably','cheaper'],affordable:['cheap','budget','inexpensive'],budget:['cheap','affordable'],breakfast:['brunch'],brunch:['breakfast'],
+ students:['campus','student','undergrad','flex'],student:['campus','undergrad','flex'],campus:['student','flex'],vegan:['vegetarian','plant'],date:['fancy','special','occasion'],fancy:['special','occasion'],
+ beer:['brewery','brew','ipa'],coffee:['cafe','espresso','roast'],sweet:['dessert','pastry','cake'],dessert:['sweet','pastry'],noodles:['ramen','udon','pho'],noodle:['ramen','udon','pho'],
+ fast:['quick','takeout'],quick:['fast','takeout'],late:['night'],pizza:['pizzeria'],bread:['bakery','sandwich','pastry'],burrito:['taco','mexican'],sandwich:['sub','hoagie']};
+const SYN={};Object.entries(SYN_RAW).forEach(([k,v])=>{SYN[stem(k)]=[...new Set(v.map(stem))]});
+const metaTok=s=>new Set(tok([s.name,s.type,s.cuisine,s.city,s.axial.join(' ')].join(' ')));
+const sdocs=S.map(s=>({meta:metaTok(s),revs:s.reviews.map(r=>new Set(tok(r.text)))}));
+const N=S.length,df={};
+sdocs.forEach(d=>{const all=new Set(d.meta);d.revs.forEach(r=>r.forEach(w=>all.add(w)));all.forEach(w=>df[w]=(df[w]||0)+1)});
+const idfOf=w=>{const n=df[w]||0;return n?Math.log(1+(N-n+.5)/(n+.5)):0};
 function bm25(q){
-  const base=tok(q),exp=[];base.forEach(w=>(SYN[w]||SYN[w.replace(/s$/,'')]||[]).forEach(x=>exp.push(stem(x))));
-  const terms=[...base.map(w=>[w,1]),...exp.filter(w=>!base.includes(w)).map(w=>[w,.4])];
-  if(!terms.length)return null;
-  const k1=1.2,b=.75,sc=new Array(N).fill(0),why=Array.from({length:N},()=>new Set());
-  terms.forEach(([w,wt])=>{const n=df[w];if(!n)return;const idf=Math.log(1+(N-n+.5)/(n+.5));
-    for(let i=0;i<N;i++){const f=tfs[i][w];if(!f)continue;sc[i]+=wt*idf*f*(k1+1)/(f+k1*(1-b+b*docs[i].length/avg));why[i].add(w)}});
-  return {sc,why,terms:terms.map(t=>t[0])};
+  const base=[...new Set(tok(q))];if(!base.length)return null;
+  const orig={};(q.toLowerCase().match(/[a-z0-9']+/g)||[]).forEach(w=>{orig[stem(w)]=w});const nm=t=>orig[t]||t;
+  const T=base.map(t=>{const syn=(SYN[t]||[]).filter(x=>x!==t);let idf=idfOf(t);if(!idf)idf=Math.max(0,...syn.map(idfOf))*.8;return{t,syn,idf}}).filter(x=>x.idf>0);
+  const sc=new Array(N).fill(0),best=new Array(N).fill(null),why=Array.from({length:N},()=>new Set()),miss=Array.from({length:N},()=>[]);
+  const synHit=new Set();
+  if(!T.length)return{sc,why,miss,best,terms:base};
+  const cov=(set,x)=>set.has(x.t)?1:(x.syn.some(y=>set.has(y))?.4:0);
+  S.forEach((s,i)=>{
+    const d=sdocs[i];let top=-1,topDoc=null;const cmax=T.map(()=>0);
+    const consider=(set,ri)=>{let v=0;T.forEach((x,j)=>{const c=cov(set,x);if(c>cmax[j])cmax[j]=c;v+=c*x.idf});if(v>top){top=v;topDoc=ri}return v};
+    let metaV=0;T.forEach((x,j)=>{const c=cov(d.meta,x);if(c>cmax[j])cmax[j]=c;metaV+=c*x.idf});
+    d.revs.forEach((r,ri)=>consider(r,ri));
+    const bestV=Math.max(top,metaV),union=T.reduce((a,x,j)=>a+cmax[j]*x.idf,0);
+    sc[i]=bestV>0?bestV+.5*Math.max(0,union-bestV)+.001*s.nrev:0;
+    best[i]=topDoc;
+    T.forEach((x,j)=>{if(cmax[j]===1)why[i].add(nm(x.t));else if(cmax[j]>0){why[i].add(nm(x.t)+' (≈)');x.syn.forEach(y=>synHit.add(y))}else miss[i].push(nm(x.t))});
+  });
+  return{sc,why,miss,best,terms:[...base,...synHit]};
 }
-function bestSnippet(s,terms){
-  let best=null,bs=-1;
-  s.reviews.forEach(r=>{const t=new Set(tok(r.text));let n=0;terms.forEach(w=>{if(t.has(w))n++});if(n>bs){bs=n;best=r}});
-  return bs>0?best:null;
-}
+function bestSnippet(s){const b=st.scores&&st.scores.best[s.id];return b!=null&&st.scores.sc[s.id]>0?s.reviews[b]:null}
 function hl(text,terms){
   const e=esc(text);if(!terms||!terms.length)return e;
   return e.replace(/[A-Za-z0-9']+/g,w=>terms.includes(stem(w.toLowerCase().replace(/'s$/,'')))?'<mark>'+w+'</mark>':w);
@@ -178,26 +202,29 @@ function render(){
   if(st.scores)res.sort((a,b)=>st.scores.sc[b.id]-st.scores.sc[a.id]);else res.sort((a,b)=>(dist(a)??99)-(dist(b)??99)||b.nrev-a.nrev);
   const mx=st.scores?Math.max(...res.map(s=>st.scores.sc[s.id]),1e-9):1;
   if(layer){layer.clearLayers();
-    res.filter(s=>s.lat!=null).forEach(s=>{const m=L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',iconSize:[13,13],html:'<div style="width:13px;height:13px;border-radius:50%;background:'+(COL[s.type]||'#667085')+';border:2px solid #fff;box-shadow:0 0 0 1px #0004"></div>'})});
-      m.on('click',()=>openSpot(s));m.bindTooltip(esc(s.name));m.addTo(layer)});
+    res.filter(s=>s.lat!=null).forEach(s=>{const m=L.marker([s.lat,s.lng],{icon:L.divIcon({className:'',iconSize:[13,13],html:'<div style="width:13px;height:13px;border-radius:50%;background:'+(s.closed?'#9aa4b2':(COL[s.type]||'#667085'))+';border:2px solid '+(s.closed?'#c2332b':'#fff')+';box-shadow:0 0 0 1px #0004;opacity:'+(s.closed?.8:1)+'"></div>'})});
+      m.on('click',()=>openSpot(s));m.bindTooltip(esc(s.name)+(s.closed?' (permanently closed)':''));m.addTo(layer)});
     if(ring){map.removeLayer(ring);ring=null}
     if(st.radius>0){ring=L.circle(st.center,{radius:st.radius*1609.34,color:'#1f6feb',weight:1,fillOpacity:.04}).addTo(map)}}
   document.getElementById('badge').textContent=res.length+' of '+S.length+' spots'+(st.scores?' · ranked by relevance':'');
   document.getElementById('cnt').textContent=res.length;
   const terms=st.scores?st.scores.terms:null;
   document.getElementById('list').innerHTML=res.slice(0,150).map(s=>{
-    const sn=terms?bestSnippet(s,terms):null;
-    return '<div class="item" data-id="'+s.id+'"><b>'+esc(s.name)+'</b> <span class="m">'+esc(s.type)+(s.cuisine?' · '+esc(s.cuisine):'')+' · '+esc(s.city)+' · '+s.nrev+' comment'+(s.nrev>1?'s':'')+'</span>'
+    const sn=terms?bestSnippet(s):null;
+    return '<div class="item'+(s.closed?' closed':'')+'" data-id="'+s.id+'"><b>'+esc(s.name)+'</b>'+(s.closed?'<span class="cb">PERMANENTLY CLOSED</span>':'')+' <span class="m">'+esc(s.type)+(s.cuisine?' · '+esc(s.cuisine):'')+' · '+esc(s.city)+' · '+s.nrev+' comment'+(s.nrev>1?'s':'')+'</span>'
      +(sn?'<div class="sn">“'+hl(sn.text.length>180?sn.text.slice(0,180)+'…':sn.text,terms)+'”</div>':'')
-     +(terms?'<div class="bar"><i style="width:'+Math.round(100*st.scores.sc[s.id]/mx)+'%"></i></div><div class="m">matched: '+[...st.scores.why[s.id]].join(', ')+'</div>':'')+'</div>'}).join('')||'<p style="padding:14px;color:var(--mut)">No spots match these filters.</p>';
+     +(terms?'<div class="bar"><i style="width:'+Math.round(100*st.scores.sc[s.id]/mx)+'%"></i></div><div class="m">matched: <b>'+([...st.scores.why[s.id]].join(', ')||'—')+'</b>'+(st.scores.miss[s.id].length?' · <span style="opacity:.7">missing: '+st.scores.miss[s.id].join(', ')+'</span>':'')+'</div>':'')+'</div>'}).join('')||'<p style="padding:14px;color:var(--mut)">No spots match these filters.</p>';
   document.querySelectorAll('#list .item').forEach(el=>el.onclick=()=>{const s=S[+el.dataset.id];if(map&&s.lat!=null)map.setView([s.lat,s.lng],16);openSpot(s)});
   renderFacets();
 }
 function openSpot(s){
   const d=document.getElementById('drawer'),terms=st.scores?st.scores.terms:null;
-  d.querySelector('h2').textContent=s.name;
+  d.querySelector('h2').innerHTML=esc(s.name)+(s.closed?'<span class="cb">CLOSED</span>':'');
   d.querySelector('.chips').innerHTML='<span class="chip">'+esc(s.type)+'</span>'+(s.cuisine?'<span class="chip">'+esc(s.cuisine)+'</span>':'')+s.themes.map(t=>'<span class="chip" style="background:var(--autobg);color:var(--auto)">'+esc(t)+'</span>').join('');
-  document.getElementById('dm').innerHTML=esc(s.address)+'<br>'+(dist(s)!=null?dist(s).toFixed(2)+' mi from centre · ':'')+'<b>'+s.nrev+'</b> comment'+(s.nrev>1?'s':'');
+  const LS={verified:'📍 location verified against OpenStreetMap',manual:'📍 location placed by hand',approximate:'⚠ approximate location (not yet verified)',unchecked:'⚠ location not yet verified'};
+  document.getElementById('dm').innerHTML=esc(s.address)+'<br>'+(dist(s)!=null?dist(s).toFixed(2)+' mi from centre · ':'')+'<b>'+s.nrev+'</b> comment'+(s.nrev>1?'s':'')+'<br><span style="font-size:11.5px">'+(LS[s.locStatus]||LS.unchecked)+'</span>'+(map?' <button class="more" id="chk">check this pin now</button><span id="chkout" style="font-size:11.5px"></span>':'');
+  document.getElementById('dm').insertAdjacentHTML('afterbegin',s.closed?'<div id="cbanner"><b>Permanently closed.</b> This spot no longer operates; the comments below are from when it was open.</div>':'');
+  const cb=document.getElementById('chk');if(cb)cb.onclick=()=>checkPin(s);
   document.getElementById('db').innerHTML=s.reviews.map(r=>{
     const man=r.axial.map(a=>'<span class="pill">'+esc(a)+'</span>').join('')||'<span style="color:var(--mut)">—</span>';
     const aut=r.auto.map(a=>'<span class="pill a">'+esc(a)+'</span>').join('')||'<span style="color:var(--mut)">—</span>';
@@ -205,6 +232,18 @@ function openSpot(s){
     +'<dl class="codes"><dt>initial</dt><dd>'+esc(r.initial||'—')+'</dd>'+(r.focused?'<dt>focused</dt><dd>'+esc(r.focused)+'</dd>':'')
     +'<dt>axial (you)</dt><dd>'+man+'</dd><dt class="a">axial (model)</dt><dd>'+aut+'</dd><dt class="a">theme</dt><dd class="a">'+esc(r.cluster||'—')+'</dd></dl></div>'}).join('');
   d.classList.add('open');document.getElementById('db').scrollTop=0;
+}
+/* one-address live check for the demo: asks OpenStreetMap where this address is and draws it next to the pin */
+let chkLayer=null;
+async function checkPin(s){
+  const o=document.getElementById('chkout');o.textContent=' checking…';
+  try{const a=s.address.replace(/\b(ste|suite|unit|studio|#)\b.*?(,|$)/i,',').replace(/(\d+)[A-Za-z]\b/,'$1');
+    const r=await fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q='+encodeURIComponent(a));const j=await r.json();
+    if(!j.length){o.textContent=' OpenStreetMap could not find this address.';return}
+    const g=[+j[0].lat,+j[0].lon],d=s.lat!=null?miles([s.lat,s.lng],g)*1609.34:null;
+    if(chkLayer)map.removeLayer(chkLayer);chkLayer=L.circleMarker(g,{radius:9,color:'#157f3b',weight:3,fillOpacity:.15}).addTo(map).bindTooltip('OpenStreetMap says: '+esc(a));
+    o.textContent=d==null?' found.':(d<100?' ✓ within '+Math.round(d)+' m of the OpenStreetMap location.':' ✗ '+Math.round(d)+' m from the OpenStreetMap location (green circle).');
+  }catch(e){o.textContent=' check failed (offline?).'}
 }
 /* ---------- wiring ---------- */
 document.getElementById('dx').onclick=()=>document.getElementById('drawer').classList.remove('open');
