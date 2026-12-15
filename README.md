@@ -16,7 +16,8 @@ No build step. Open `docs/index.html` in a browser (data is loaded from `docs/da
 ## Reproduce the analysis
 ```
 pip install pandas scikit-learn scipy matplotlib openpyxl
-./run_all.sh        # experiment -> figures -> docs/data/spots.js
+./run_all.sh        # historical experiment, figures and explorer; preserves final spots.js
+# REBUILD_BROWSER=1 ./run_all.sh  # only in a separate checkout; overwrites browser data
 ```
 | File | What it does |
 |---|---|
@@ -35,3 +36,6 @@ See DATA.md and CODEBOOK.md. Final annotations: 183 axial-coded, 50 residual sub
 
 ## Final submission exports
 `data/hand_labels.csv` contains final annotations. `data/predictions.csv` and `data/cluster_assignments.csv` export historical browser outputs, not held-out cross-validation predictions or deduplicated experiment rows. Blank assignments are retained. Run historical analysis in a separate checkout; the default pipeline does not regenerate the published browser dataset.
+
+## Retrieval evaluation
+Historical document-level BM25: 10 queries, 100 ranked slots, 52 relevant, 46 nonrelevant and two unjudged in the repository judgment snapshot. Treat unjudged as nonrelevant for conservative mean P@10 = 0.52. The current browser aggregates review scores by venue and excludes zero-score results; it has not been evaluated by this historical score.
