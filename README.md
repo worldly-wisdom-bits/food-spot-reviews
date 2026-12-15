@@ -1,8 +1,8 @@
 # Berkeley / Bay Area Food Spots — Faceted Browser
 
-Info 202 final project. A faceted browser over **364 review records across 243 unique venue entries; 234 substantive records manually assessed** (Reddit threads, a food blog, Beli, word of mouth), with:
+Info 202 final project. A faceted browser over **364 review records across 243 unique venue entries; 233 substantive records manually assessed** (Reddit threads, a food blog, Beli, word of mouth), with:
 
-- **Hand-built facets**: venue type, cuisine, axial codes, coding status, source, city, times mentioned
+- **Hand-built facets**: venue type, cuisine, axial codes, business status, source, city, times mentioned
 - **Automatic facets**: unsupervised text clusters (K-means, k=8) and model-predicted axial codes (TF-IDF + logistic regression)
 - **Plain-English search**: review-level BM25 ranking aggregated by maximum review score per venue, combinable with any facet or distance filter
 - **A map** (Leaflet + Esri tiles) and a per-spot drawer showing every comment with *your* codes beside the *model's*
@@ -20,7 +20,7 @@ pip install pandas scikit-learn scipy matplotlib openpyxl
 ```
 | File | What it does |
 |---|---|
-| `data/Bay_Area_Food_Spots-coded.xlsx` | the hand-coded spreadsheet (source of truth) |
+| `data/Bay_Area_Food_Spots-coded.xlsx` | historical hand-coded spreadsheet used by the experiments |
 | `data/spot_meta.json` | cuisine + coordinates per spot (from the original map page) |
 | `analysis/experiment.py` | classifier (grouped CV), K-means / Ward / NMF, facet agreement |
 | `analysis/experiment2.py` | repeated CV, always-yes baseline, permutation baselines, theme scan |
@@ -31,4 +31,4 @@ pip install pandas scikit-learn scipy matplotlib openpyxl
 The findings page supports K-means and Ward clustering at K=2–15, with real precomputed memberships and silhouette scores, plus held-out classification outcome filters. Run `python3 analysis/explorer.py` to regenerate the explorer data after the experiments. Coordinates have not been independently verified. Map tiles require internet; the review list and model explorer do not.
 
 ## Collection and evaluation notes
-See DATA.md and CODEBOOK.md. The existing supervised experiment uses 182 positively axial-coded records; 52 additional substantive records were manually assessed as having no retained axial label. The 130 name-only records are not thematic training examples. Stored single grouped CV macro-F1 is 0.405; repeated CV mean is 0.363 (SD 0.021), versus always-positive baseline 0.385. Historical document-level retrieval judgments are not a fresh evaluation of the current venue-level ranking. The analysis export can overwrite browser data; preserve published coordinate overrides before regenerating. GitHub Pages serves the static site; both root and docs copies are maintained. No independent full geographic verification is claimed.
+See DATA.md and CODEBOOK.md. Final annotations: 183 axial-coded, 50 residual substantive, 131 name-only. The historical supervised experiment uses the earlier 182 positively axial-coded records. The final browser labels and data/hand_labels.csv include subsequent manual corrections; experimental metrics and predictions remain historical. Stored single grouped CV macro-F1 is 0.405; repeated CV mean is 0.363 (SD 0.021), versus always-positive baseline 0.385. Historical document-level retrieval judgments are not a fresh evaluation of the current venue-level ranking. The analysis export can overwrite browser data; preserve published coordinate overrides before regenerating. GitHub Pages serves the static site; both root and docs copies are maintained. No independent full geographic verification is claimed.
