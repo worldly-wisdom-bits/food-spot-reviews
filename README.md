@@ -32,3 +32,6 @@ The findings page supports K-means and Ward clustering at K=2–15, with real pr
 
 ## Collection and evaluation notes
 See DATA.md and CODEBOOK.md. Final annotations: 183 axial-coded, 50 residual substantive, 131 name-only. The historical supervised experiment uses the earlier 182 positively axial-coded records. The final browser labels and data/hand_labels.csv include subsequent manual corrections; experimental metrics and predictions remain historical. Stored single grouped CV macro-F1 is 0.405; repeated CV mean is 0.363 (SD 0.021), versus always-positive baseline 0.385. Historical document-level retrieval judgments are not a fresh evaluation of the current venue-level ranking. The analysis export can overwrite browser data; preserve published coordinate overrides before regenerating. GitHub Pages serves the static site; both root and docs copies are maintained. No independent full geographic verification is claimed.
+
+## Final submission exports
+`data/hand_labels.csv` contains final annotations. `data/predictions.csv` and `data/cluster_assignments.csv` export historical browser outputs, not held-out cross-validation predictions or deduplicated experiment rows. Blank assignments are retained. Run historical analysis in a separate checkout; the default pipeline does not regenerate the published browser dataset.
