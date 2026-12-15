@@ -5,13 +5,13 @@ Initial and focused coding preceded axial coding. Multiple retained labels may a
 | Axial code | Operational description | Positive records |
 |---|---|---:|
 | Menu highlight | Specific dish or drink singled out | 104 |
-| Quality | Evaluation of food or drink quality | 63 |
+| Quality | Exceptional acclaim or explicit authenticity, not ordinary approval | 63 |
 | Vibe | Atmosphere or experiential character | 37 |
 | Slang | Informal evaluative expressions | 36 |
 | Price conscious | Affordability, price or value | 28 |
-| Promotion | Explicit offer, discount or promotional deal | 13 |
+| Promotion | Discounts, deals, special meal offerings, brunch and meal combinations; payment methods excluded unless an explicit discount is mentioned | 16 |
 
-182 records have one or more retained labels. 52 substantive reviews were manually assessed and deliberately assigned no retained label. Dropped categories included specific diets (vegan, kosher, vegetarian) and customer service (friendliness, questionable service, fast service). 130 name-only mentions lack substantive thematic evidence. No formal numerical retention threshold was established. The existing supervised experiment uses the 182 positive records, not all 234 assessed records. Counts overlap.
+183 records have one or more retained labels; 50 substantive reviews have no retained label and 131 are name-only. All 364 records were assessed, including 233 substantive records. 68 of 183 positive records have multiple labels. No formal numerical retention threshold was established. The historical supervised experiment used 182 positive records before final annotation corrections. Counts overlap.
 
 ## Dropped axial codes and rationale
 
@@ -22,4 +22,4 @@ Initial and focused coding preceded axial coding. Multiple retained labels may a
 - Variety or selection ("immense variety", "wide variety"): insufficient examples; variety also appeared as a synonym for type or as part of a menu item name.
 - Wait times ("long wait"): insufficient examples.
 
-These are the author's coding decisions; no existing labels were changed.
+These are the author's coding decisions. Final annotation corrections are reflected in data/hand_labels.csv and both browser datasets; historical model outputs are unchanged.
